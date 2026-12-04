@@ -202,11 +202,44 @@ form.apply .btn{justify-self:start}
 #newsList p{margin:0;color:var(--muted)}
 footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.shopw{max-width:1080px;padding-bottom:5rem}
+.shopw h1{max-width:none;font-size:clamp(1.9rem,5vw,2.6rem)}
+.filters{display:grid;grid-template-columns:1fr auto auto auto;gap:.6rem;margin:1.2rem 0}
+.filters input,.filters select,.myitem input{padding:.7rem .8rem;font:400 1rem var(--body);border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);min-width:0}
+form.apply select{display:block;width:100%;margin-top:.3rem;padding:.7rem .8rem;font:400 1rem var(--body);border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem;margin:1rem 0}
+.pc{display:grid;gap:.25rem;text-decoration:none;align-content:start;min-width:0}
+.pcimg{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--field);border:1.5px solid var(--line)}
+.pcimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pc strong{font-weight:600;overflow-wrap:anywhere}
+.pcprice{font-weight:600}
+.pc small{color:var(--muted)}
+.itemgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.itimg{width:100%;border-radius:10px;border:1.5px solid var(--line);background:var(--field);aspect-ratio:4/5;object-fit:cover}
+.thumbs{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+.th{display:grid;gap:.2rem;justify-items:start;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.th img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1.5px solid var(--line)}
+.itinfo{min-width:0}
+.itinfo h1{margin-bottom:.4rem;font-size:clamp(1.7rem,4vw,2.3rem);max-width:none}
+.price{font:800 1.6rem var(--display);margin:0 0 .4rem}
+.meta{color:var(--muted)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.sumbox{border:1.5px solid var(--line);border-radius:10px;padding:1rem;display:grid;gap:.5rem;margin:1rem 0;max-width:520px}
+.sumrow{display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums}
+.shopw .msg{min-height:1.5rem;font-weight:500;margin:0}
+.shopw .hint{display:block;font-size:.9rem;color:var(--muted);margin:0}
+.sname{display:block;font:800 1.4rem var(--display);overflow-wrap:anywhere}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.myitem .prow input{width:6.5rem;margin:0}
+.legal article h3{margin:1.6rem 0 .3rem}
+#exportTxt{width:100%;box-sizing:border-box;font:.8rem ui-monospace,Menlo,monospace;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:6px}
+@media (max-width:820px){.itemgrid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
 @media (max-width:820px){
   .hero,.fees,.steps,.welcome{grid-template-columns:1fr}
   .hero{padding-top:2rem}
   .emblem{max-width:300px}
-  nav a:not(.btn){display:none}
+  nav a:not(.btn):not(.keep){display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -216,11 +249,12 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
   <header>
     <a class="logo" href="#top">Heirloom</a>
     <nav aria-label="Main">
+      <a class="keep" href="#shop">Shop</a>
       <a href="#how">How it works</a>
       <a href="#fees">Fees</a>
       <a href="#news">News</a>
       <a href="#faq">Questions</a>
-      <a class="btn" href="#join">Join Heirloom</a>
+      <a class="btn" data-join href="#join">Join Heirloom</a>
     </nav>
   </header>
 
@@ -231,7 +265,8 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
         <h1>Some pieces are meant to be passed on.</h1>
         <p class="lead">Welcome to Heirloom. Pass on a favorite piece and it becomes a signature piece in someone else’s collection. We’re opening our doors to independent brands and shops that make clothes to keep. We run the storefront. You focus on the clothes.</p>
         <div class="cta">
-          <a class="btn" href="#join">Join Heirloom</a>
+          <a class="btn" data-join href="#join">Join Heirloom</a>
+          <a class="btn ghost" href="#shop">Browse the shop</a>
         </div>
       </div>
       <div class="emblem" role="img" aria-label="Maison MCO"></div>
@@ -244,7 +279,7 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
           <h2>See what you’d keep</h2>
           <p>Enter a price to see what you’d keep after fees.</p>
           <p>All of our fees are listed below.</p>
-          <a class="btn" href="#join">Join Heirloom</a>
+          <a class="btn" data-join href="#join">Join Heirloom</a>
         </div>
         <div class="tag" role="group" aria-label="Payout calculator">
         <h2>Your payout</h2>
@@ -353,7 +388,7 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
     </section>
   </main>
 
-  <footer>© Heirloom · <a href="https://mco.life" target="_blank" rel="noopener">Maison MCO</a></footer>
+  <footer>© Heirloom · <a href="https://mco.life" target="_blank" rel="noopener">Maison MCO</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#support">Support</a></footer>
 </div>
 
 <!-- EDIT: sign-up view. It shows when the address ends in #join. -->
@@ -384,6 +419,7 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
           <label>Tell us about your clothing (optional)<textarea name="products" rows="3"></textarea></label>
         </div>
         <label class="check" id="bizConsent" hidden><input type="checkbox" name="consent"><span>I agree to verify my identity with a government-issued ID (driver’s license or state ID) and a selfie, on our verification partner’s secure site. Heirloom doesn’t keep my ID images.</span></label>
+        <label class="check"><input type="checkbox" name="terms"><span>I’m 18 or older and agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</span></label>
         <button class="btn" id="jbtn" type="submit">Create account</button>
         <p class="msg" id="jmsg" role="status"></p>
         <button class="linkbtn" id="changeType" type="button">Change account type</button>
@@ -393,11 +429,32 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
     <section id="j-login" hidden>
       <h1>Welcome back</h1>
       <form class="apply" id="lf" novalidate>
-        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Email or username<input name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
         <label>Password<input name="password" type="password" autocomplete="current-password"></label>
         <button class="btn" type="submit">Log in</button>
         <p class="msg" id="lmsg" role="status"></p>
+        <button class="linkbtn" id="toForgot" type="button">Forgot your password?</button>
         <button class="linkbtn" id="toJoin" type="button">Create an account</button>
+      </form>
+    </section>
+
+    <section id="j-forgot" hidden>
+      <h1>Reset your password</h1>
+      <form class="apply" id="ff" novalidate>
+        <p>Enter the email you signed up with. If it matches an account, we’ll send a link that lasts 30 minutes.</p>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <button class="btn" type="submit">Send reset link</button>
+        <p class="msg" id="fmsg" role="status"></p>
+        <button class="linkbtn" id="fBack" type="button">Back to log in</button>
+      </form>
+    </section>
+
+    <section id="j-reset" hidden>
+      <h1>Choose a new password</h1>
+      <form class="apply" id="rf" novalidate>
+        <label>New password<input name="password" type="password" autocomplete="new-password"><span class="hint">At least 10 characters.</span></label>
+        <button class="btn" type="submit">Save new password</button>
+        <p class="msg" id="rmsg" role="status"></p>
       </form>
     </section>
 
@@ -409,7 +466,196 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
       <p class="msg" id="vmsg" role="status"></p>
     </section>
   </main>
+  <footer data-links></footer>
+</div>
 
+<!-- EDIT: shop views. #shop, #item=NUMBER, #seller=USERNAME and #sell show these. -->
+<div class="wrap shopw" id="view-shop" hidden>
+  <header><a class="logo" href="#top">Heirloom</a><nav aria-label="Shop"><a class="keep" href="#top">Home</a><a class="keep" href="#sell">Sell</a><a class="btn" data-join href="#join">Join Heirloom</a></nav></header>
+  <main>
+    <h1>The shop</h1>
+    <form class="filters" id="shopFilters" novalidate>
+      <input id="shopQ" type="search" placeholder="Search pieces" aria-label="Search pieces" maxlength="60">
+      <select id="shopCat" aria-label="Category"></select>
+      <select id="shopSort" aria-label="Sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="grid" id="shopGrid"></div>
+    <p class="msg" id="shopMsg" role="status"></p>
+    <button class="btn" id="shopMore" type="button" hidden>Show more</button>
+  </main>
+  <footer data-links></footer>
+</div>
+
+<div class="wrap shopw" id="view-item" hidden>
+  <header><a class="logo" href="#top">Heirloom</a><nav aria-label="Shop"><a class="keep" href="#shop">Shop</a><a class="btn" data-join href="#join">Join Heirloom</a></nav></header>
+  <main>
+    <p><a href="#shop">Back to the shop</a></p>
+    <div class="itemgrid">
+      <div>
+        <img class="itimg" id="itMain" alt="" hidden>
+        <div class="thumbs" id="itThumbs"></div>
+      </div>
+      <div class="itinfo">
+        <h1 id="itTitle"></h1>
+        <p class="price" id="itPrice"></p>
+        <p class="meta" id="itMeta"></p>
+        <p class="pre" id="itDesc"></p>
+        <p>Sold by <a id="itSeller" href="#shop"></a></p>
+        <form class="apply" id="shipForm" novalidate hidden>
+          <h2>Where should it go?</h2>
+          <label>Full name<input name="name" autocomplete="name"></label>
+          <label>Street address<input name="street1" autocomplete="address-line1"></label>
+          <label>Apartment, suite (optional)<input name="street2" autocomplete="address-line2"></label>
+          <label>City<input name="city" autocomplete="address-level2"></label>
+          <label>State (2 letters)<input name="state" maxlength="2" autocomplete="address-level1" autocapitalize="characters"></label>
+          <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>Email for your receipt<input name="email" type="email" autocomplete="email"></label>
+          <button class="btn" type="submit">Get shipping price</button>
+        </form>
+        <div class="sumbox" id="quoteBox" hidden>
+          <div class="sumrow"><span>Item</span><span id="qItem"></span></div>
+          <div class="sumrow"><span id="qSvc">Shipping</span><span id="qShip"></span></div>
+          <p class="hint" id="qNote"></p>
+          <button class="btn" id="buyBtn" type="button">Pay securely</button>
+          <button class="linkbtn" id="qEdit" type="button">Change address</button>
+        </div>
+        <p class="msg" id="itMsg" role="status"></p>
+        <div class="prow">
+          <button class="linkbtn" id="itShare" type="button">Share</button>
+          <button class="linkbtn" id="itReport" type="button">Report this item</button>
+          <button class="linkbtn" id="itBlock" type="button">Block this seller</button>
+        </div>
+        <div id="itReportBox"></div>
+      </div>
+    </div>
+  </main>
+  <footer data-links></footer>
+</div>
+
+<div class="wrap shopw" id="view-seller" hidden>
+  <header><a class="logo" href="#top">Heirloom</a><nav aria-label="Shop"><a class="keep" href="#shop">Shop</a><a class="btn" data-join href="#join">Join Heirloom</a></nav></header>
+  <main>
+    <div class="pcard">
+      <div class="avatar"><img id="slImg" alt="" hidden><span id="slInit" aria-hidden="true"></span></div>
+      <div><strong class="sname" id="slName"></strong><span id="slUser"></span></div>
+    </div>
+    <div class="prow">
+      <button class="linkbtn" id="slReport" type="button">Report this seller</button>
+      <button class="linkbtn" id="slBlock" type="button">Block this seller</button>
+    </div>
+    <p class="msg" id="slMsg" role="status"></p>
+    <div id="slReportBox"></div>
+    <div class="grid" id="slGrid"></div>
+  </main>
+  <footer data-links></footer>
+</div>
+
+<div class="wrap join" id="view-sell" hidden>
+  <header><a class="logo" href="#top">Heirloom</a><nav aria-label="Sell"><a class="keep" href="#shop">Shop</a><a class="keep" href="#orders">My orders</a></nav></header>
+  <main>
+    <h1>Sell an item</h1>
+    <section class="card" id="sellChecks">
+      <h2>Before buyers can see your items</h2>
+      <ul class="plain" id="sellList"></ul>
+    </section>
+    <form class="apply" id="sf" novalidate hidden>
+      <label>Title<input name="title" maxlength="120"></label>
+      <label>Description<textarea name="description" rows="4" maxlength="2000"></textarea><span class="hint">Fabric, fit, flaws, care. Be honest and specific.</span></label>
+      <label>Category<select name="category" id="sCat"></select></label>
+      <label>Condition<select name="condition" id="sCond"></select></label>
+      <label>Size<input name="size" maxlength="20" placeholder="M, 32, One size"></label>
+      <label>Price ($)<input name="price" type="number" min="1" max="5000" step="0.01" inputmode="decimal"></label>
+      <label>How many do you have?<input name="qty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"></label>
+      <label>Packed weight (oz)<input name="weight" type="number" min="1" max="80" step="1" inputmode="numeric"><span class="hint">Weigh it in its package. 16 oz is 1 lb. Up to 80 oz.</span></label>
+      <label>Package size in inches: length, width, height
+        <span class="trio"><input name="len" type="number" min="1" max="60" value="12" aria-label="Length"><input name="wid" type="number" min="1" max="60" value="10" aria-label="Width"><input name="hei" type="number" min="1" max="60" value="3" aria-label="Height"></span></label>
+      <div>
+        <button class="btn" id="sPick" type="button">Add photos</button>
+        <input type="file" id="sFile" accept="image/*" multiple hidden>
+        <span class="hint">1 to 4 photos. The first is the cover.</span>
+        <div class="thumbs" id="sThumbs"></div>
+      </div>
+      <p class="hint">By posting you confirm this is yours to sell, as described, and not counterfeit or restricted. See the <a href="#terms">Terms</a>.</p>
+      <button class="btn" id="sBtn" type="submit">Post item</button>
+      <p class="msg" id="sMsg" role="status"></p>
+    </form>
+    <h2>Your items</h2>
+    <div id="myItems"></div>
+  </main>
+  <footer data-links></footer>
+</div>
+
+<!-- EDIT: policies. Fill in LEGAL (company, email, address) near the top of this file's script. Have a lawyer review before launch. -->
+<div class="wrap join legal" id="view-legal" hidden>
+  <header><a class="logo" href="#top">Heirloom</a><a href="#top">Back to home</a></header>
+  <main>
+    <p class="note" id="legalTodo" hidden>Before launch: fill in the LEGAL details near the top of the page script (name, email, address).</p>
+
+    <article id="lg-terms" hidden>
+      <h1>Terms of Use</h1>
+      <p class="hint">Last updated <span data-legal="updated"></span></p>
+      <h3>1. Who we are</h3>
+      <p>Heirloom is a marketplace run by <span data-legal="owner"></span> (“Heirloom”, “we”). Independent brands and shops (“sellers”) list clothing here and people (“buyers”) purchase it. Sellers, not Heirloom, are the sellers of the items. We provide the storefront, payments, shipping labels and support.</p>
+      <h3>2. Who can use it</h3>
+      <p>You must be 18 or older and able to form a binding contract. One person, one account. Keep your password private. You are responsible for what happens on your account.</p>
+      <h3>3. Seller accounts</h3>
+      <p>Business accounts must verify their identity with a government ID and selfie through our verification partner (Stripe). We may approve, decline or remove a seller at any time. Sellers must list only items they own and have the right to sell, describe them honestly, and ship within the time shown in their orders.</p>
+      <h3>4. Fees and payouts</h3>
+      <p>Sellers pay a commission on the item price plus payment processing at cost, as shown on our Fees section. Shipping is paid by the buyer. A seller is paid after the carrier shows the package as delivered, plus a short hold. We may delay or withhold a payout when a buyer reports a problem, when we suspect fraud, or when required by law.</p>
+      <h3>5. Orders, shipping and problems</h3>
+      <p>Heirloom creates a prepaid USPS label for each order. If an item does not arrive or is not as described, the buyer can report it from the order page. We review the report, may refund the buyer and may recover the amount from the seller. Sales tax is collected where required.</p>
+      <h3>6. Not allowed</h3>
+      <p>Counterfeit or replica goods, stolen goods, weapons, drugs, hateful or sexual content, misleading listings, harassment, spam, attempts to take a sale off Heirloom to avoid fees, and anything illegal. We remove content and suspend accounts that break these rules.</p>
+      <h3>7. Content you post</h3>
+      <p>You keep ownership of your photos and text. You give Heirloom a non-exclusive licence to show them in the shop and in our promotion while the listing is live. You promise you have the right to post them.</p>
+      <h3>8. Reporting and blocking</h3>
+      <p>Every item and seller page has Report and Block buttons. Block hides a person and their items from you, and you from them. We review every report within 24 hours and act on content that breaks these Terms. Contact us at <span data-legal="email"></span>.</p>
+      <h3>9. Ending your account</h3>
+      <p>You can delete your account in Settings at any time once your orders are complete. We may suspend or end accounts that break these Terms.</p>
+      <h3>10. Our responsibility</h3>
+      <p>Heirloom is provided “as is”. To the extent the law allows, we are not responsible for indirect losses, and our total responsibility for any claim is limited to the fees we earned from the order involved. Nothing here limits rights you have by law.</p>
+      <h3>11. Changes and law</h3>
+      <p>We may update these Terms and will post the date above. Using Heirloom after a change means you accept it. These Terms follow the laws of the state where <span data-legal="owner"></span> is based, and disputes are heard in its courts, unless the law says otherwise.</p>
+      <h3>12. Contact</h3>
+      <p><span data-legal="owner"></span><br><span data-legal="address"></span><br><span data-legal="email"></span></p>
+    </article>
+
+    <article id="lg-privacy" hidden>
+      <h1>Privacy Policy</h1>
+      <p class="hint">Last updated <span data-legal="updated"></span></p>
+      <h3>What we collect</h3>
+      <p>Account details (name, email, username, nickname, profile photo, business details), your password (stored only as a one-way hash), orders and shipping addresses, items you list, reports and blocks, and support messages. We also keep basic security logs (such as log-in times and IP addresses) to protect accounts.</p>
+      <h3>ID verification</h3>
+      <p>Business accounts verify identity with Stripe Identity. Your ID photos, selfie and ID number are collected and held by Stripe, not by Heirloom. We receive only the result (verified or not). Your phone or browser asks for camera permission only on Stripe’s page.</p>
+      <h3>How we use it</h3>
+      <p>To run your account, process payments and payouts, create shipping labels, answer support requests, keep the marketplace safe, and send receipts and account emails. We do not sell your personal information and we do not show advertising.</p>
+      <h3>Who receives it</h3>
+      <p>Service providers that do work for us: Stripe (payments, payouts, identity, sales tax), Shippo and the US Postal Service (shipping), our email provider, our hosting provider, and Anthropic (the help assistant; messages you type into the help chat are sent to it). Sellers see the shipping name and address of buyers for their orders. We may share information when the law requires it or to prevent fraud or harm.</p>
+      <h3>Protection</h3>
+      <p>Personal details are encrypted in our database, connections use HTTPS, and access is limited. No system is perfectly secure, so please use a strong, unique password.</p>
+      <h3>Your choices</h3>
+      <p>You can edit your profile, download a copy of your data and delete your account in Settings. You can also email <span data-legal="email"></span>. Some records (such as orders and tax records) are kept for as long as the law requires. California and other states give residents additional rights to know, delete and correct their information, and we honor them for everyone.</p>
+      <h3>Children</h3>
+      <p>Heirloom is for people 18 and older. We do not knowingly collect information from children.</p>
+      <h3>Changes and contact</h3>
+      <p>We will post updates here with the date above. Questions: <span data-legal="owner"></span>, <span data-legal="address"></span>, <span data-legal="email"></span>.</p>
+    </article>
+
+    <article id="lg-support" hidden>
+      <h1>Support</h1>
+      <p>We answer every request personally. Most replies arrive within one business day, and reports of unsafe content are reviewed within 24 hours.</p>
+      <p><button class="btn" id="supChat" type="button">Open the help chat</button></p>
+      <p>Email: <strong data-legal="email"></strong></p>
+      <h3>Common questions</h3>
+      <p><strong>Where is my order?</strong> Open Settings, then My orders. You will see tracking and delivery status.</p>
+      <p><strong>Something is wrong with an order.</strong> Open the order and choose “Report a problem”. The seller’s payout is paused while we look into it.</p>
+      <p><strong>I forgot my password.</strong> On the log-in page choose “Forgot your password?”.</p>
+      <p><strong>How do I report or block someone?</strong> Use Report and Block on any item or seller page. Blocked accounts are listed on your profile.</p>
+      <p><strong>How do I delete my account or download my data?</strong> Settings, then Account.</p>
+    </article>
+  </main>
+  <footer data-links></footer>
 </div>
 
 <!-- EDIT: profile view. It shows when the address ends in #profile and you are signed in. -->
@@ -431,6 +677,15 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
       <label>Username<input name="username" maxlength="20" autocomplete="username" autocapitalize="none"><span class="hint">3–20 letters, numbers or underscores.</span></label>
       <button class="btn" type="submit">Save profile</button>
       <p class="msg" id="pmsg" role="status"></p>
+    </form>
+    <h2>Blocked accounts</h2>
+    <div id="blkList"></div>
+    <form class="apply" id="cpf" novalidate>
+      <h2>Change password</h2>
+      <label>Current password<input name="current" type="password" autocomplete="current-password"></label>
+      <label>New password<input name="password" type="password" autocomplete="new-password"><span class="hint">At least 10 characters. Other devices are signed out.</span></label>
+      <button class="btn" type="submit">Change password</button>
+      <p class="msg" id="cpmsg" role="status"></p>
     </form>
   </main>
 </div>
@@ -506,8 +761,10 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
     <button type="button" data-theme="auto" aria-pressed="false">Device</button>
   </div>
   <h3>Account</h3>
-  <div id="acctIn" hidden><p id="acctWho"></p><p><a class="btn" id="goProfile" href="#profile">Edit profile</a></p><p><a class="btn" id="goOrders" href="#orders" hidden>My orders</a></p><button class="btn" id="logoutBtn" type="button">Log out</button><p><button class="linkbtn" id="logoutAll" type="button">Log out of all devices</button></p><p><button class="linkbtn" id="deleteBtn" type="button">Delete my account</button></p><p id="acctMsg" role="status"></p></div>
+  <div id="acctIn" hidden><p id="acctWho"></p><p><a class="btn" id="goProfile" href="#profile">Edit profile</a></p><p><a class="btn" id="goOrders" href="#orders" hidden>My orders</a></p><p><a class="btn" id="goSell" href="#sell" hidden>Sell an item</a></p><button class="btn" id="logoutBtn" type="button">Log out</button><p><button class="linkbtn" id="logoutAll" type="button">Log out of all devices</button></p><p><button class="linkbtn" id="exportBtn" type="button">Download my data</button></p><div id="exportBox" hidden><textarea id="exportTxt" readonly rows="6"></textarea><button class="linkbtn" id="exportCopy" type="button">Copy</button></div><p><button class="linkbtn" id="deleteBtn" type="button">Delete my account</button></p><p id="acctMsg" role="status"></p></div>
   <div id="acctOut"><p>You’re not signed in.</p><a class="btn" id="goJoin" href="#join">Sign up or log in</a></div>
+  <h3>More</h3>
+  <p><a href="#shop">Shop</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#support">Support</a></p>
 </aside>
 
 <script>
@@ -519,6 +776,14 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
    ===================================================================== */
 var SITE = {
   badge: "Grand opening: Heirloom is now welcoming its first brands"   // set to "" to hide
+};
+
+/* EDIT: your details for the Terms, Privacy and Support pages. Replace every YOUR... before launch. */
+var LEGAL = {
+  owner: "YOUR LEGAL NAME OR COMPANY",
+  email: "support@YOUR-DOMAIN.com",
+  address: "YOUR MAILING ADDRESS",
+  updated: "December 2026"
 };
 
 var UPDATES = [
@@ -600,7 +865,7 @@ document.querySelectorAll(".tag").forEach(initCalc);
   function saved(){ try { return JSON.parse(store().getItem(KEY)); } catch(e){ return null; } }
   function save(o){ try { store().setItem(KEY, JSON.stringify(o)); } catch(e){} }
   function clear(){ try { store().removeItem(KEY); } catch(e){} }
-  function show(n){ ["j-type","j-form","j-status","j-login"].forEach(function(id,i){ el(id).hidden = i !== n; }); }
+  function show(n){ ["j-type","j-form","j-status","j-login","j-forgot","j-reset"].forEach(function(id,i){ el(id).hidden = i !== n; }); }
 
   function api(path, body, method){
     var a = saved() || {};
@@ -616,15 +881,29 @@ document.querySelectorAll(".tag").forEach(initCalc);
     }, function(){ var e = new Error("offline"); e.offline = true; throw e; });
   }
 
+  var resetToken = "", navName = "", navFor = "";
+  function refreshNav(){
+    var a = saved(), live = a && !a.demo;
+    if (live && navFor !== String(a.id)) { navFor = String(a.id); api("/api/applicants/" + a.id + "/profile").then(function(p){ navName = p.nickname || p.username || ""; refreshNav(); }).catch(function(){}); }
+    if (!live) navFor = "";
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-join]"), function(l){
+      if (a) { l.setAttribute("href", "#profile"); l.textContent = navName ? "Hi, " + navName : "My profile"; l.setAttribute("title", "Your profile"); }
+      else { l.setAttribute("href", "#join"); l.textContent = "Join Heirloom"; l.removeAttribute("title"); }
+    });
+  }
   var wantLogin = false, demoProfile = {username: "", nickname: "", avatar: ""};
   function route(){
-    var h = location.hash, isJoin = h === "#join", isProf = h === "#profile", isOrders = h === "#orders", isOrder = h === "#order";
+    var h = location.hash, isReset = h.indexOf("#reset=") === 0, isJoin = h === "#join" || isReset, isProf = h === "#profile", isOrders = h === "#orders", isOrder = h === "#order";
+    refreshNav();
+    var sv = shView(h);
+    if (sv) { home.hidden = true; join.hidden = true; prof.hidden = true; el("view-orders").hidden = true; el("view-order").hidden = true; window.scrollTo(0, 0); shLoad(sv); return; }
     if ((isProf || isOrders) && !saved()) { wantLogin = true; location.hash = "#join"; return; }
     home.hidden = isJoin || isProf || isOrders || isOrder; join.hidden = !isJoin; prof.hidden = !isProf;
     el("view-orders").hidden = !isOrders; el("view-order").hidden = !isOrder;
     if (isOrders) { window.scrollTo(0, 0); loadOrders(); }
     else if (isOrder) { window.scrollTo(0, 0); loadOrder(); }
     else if (isProf) { window.scrollTo(0, 0); loadProfile(); }
+    else if (isJoin && isReset) { window.scrollTo(0, 0); resetToken = h.slice(7); try { history.replaceState(null, "", location.pathname + "#join"); } catch(e){} show(5); }
     else if (isJoin) { window.scrollTo(0, 0); var a = saved(); if (a) { show(2); status(a); } else show(wantLogin ? 3 : 0); wantLogin = false; }
     else if (h.length > 1) { var t = el(h.slice(1)); if (t) t.scrollIntoView(); }
   }
@@ -652,11 +931,12 @@ document.querySelectorAll(".tag").forEach(initCalc);
     if (v("password").length < 10) { m.textContent = "Use a password of at least 10 characters."; return; }
     if (biz && !v("brand").trim()) { m.textContent = "Add your business name."; return; }
     if (biz && !f.elements.consent.checked) { m.textContent = "Please agree to the identity check to continue."; return; }
+    if (!f.elements.terms.checked) { m.textContent = "Please confirm you are 18 or older and agree to the Terms and Privacy Policy."; return; }
     var btn = el("jbtn"); btn.disabled = true; m.textContent = "";
     api("/api/applicants", {
       accountType: type, name: v("name"), username: v("username"), email: v("email"), password: v("password"),
       brand: v("brand"), businessType: v("businessType"), link: v("link"), products: v("products"),
-      consent: f.elements.consent.checked
+      consent: f.elements.consent.checked, terms: f.elements.terms.checked
     }).then(function(d){
       save({id: d.id, token: d.token, type: type}); f.reset(); show(2); status(saved());
     }).catch(function(err){
@@ -666,7 +946,7 @@ document.querySelectorAll(".tag").forEach(initCalc);
   });
 
   var COPY = {
-    not_started: ["One more step", "Verify your identity with a driver’s license or state ID and a quick selfie. It takes about two minutes."],
+    not_started: ["One more step", "Verify your identity with a driver’s license or state ID and a quick selfie. It takes about two minutes. Your phone or browser will ask to use the camera so you can photograph your ID."],
     started: ["Finish verifying", "Your verification isn’t finished yet. Pick up where you left off."],
     processing: ["Checking your ID", "This usually takes a few minutes. You can leave this page open."],
     verified: ["You’re verified", "Thank you. Our team will review your business and reply by email."],
@@ -779,10 +1059,40 @@ document.querySelectorAll(".tag").forEach(initCalc);
   /* Log in */
   el("toLogin").addEventListener("click", function(){ show(3); });
   el("toJoin").addEventListener("click", function(){ show(0); });
+  el("toForgot").addEventListener("click", function(){ el("fmsg").textContent = ""; show(4); });
+  el("fBack").addEventListener("click", function(){ show(3); });
+  el("ff").addEventListener("submit", function(e){
+    e.preventDefault(); var f = e.target, m = el("fmsg");
+    if (!/^\\S+@\\S+\\.\\S+$/.test(f.elements.email.value.trim())) { m.textContent = "Enter the email you signed up with."; return; }
+    api("/api/password/forgot", {email: f.elements.email.value}).then(function(){ m.textContent = "If that email has an account, a reset link is on its way. It lasts 30 minutes."; f.reset(); })
+      .catch(function(err){ m.textContent = err.offline ? "Password reset isn’t connected in this preview. It works on the live site." : err.message; });
+  });
+  el("rf").addEventListener("submit", function(e){
+    e.preventDefault(); var f = e.target, m = el("rmsg");
+    if (f.elements.password.value.length < 10) { m.textContent = "Use a password of at least 10 characters."; return; }
+    api("/api/password/reset", {token: resetToken, password: f.elements.password.value}).then(function(){
+      resetToken = ""; f.reset(); clear(); m.textContent = ""; el("lmsg").textContent = "Password changed. Log in with your new password."; show(3);
+    }).catch(function(err){ m.textContent = err.message; });
+  });
+  el("cpf").addEventListener("submit", function(e){
+    e.preventDefault(); var f = e.target, m = el("cpmsg"), a = saved();
+    if (!f.elements.current.value) { m.textContent = "Enter your current password."; return; }
+    if (f.elements.password.value.length < 10) { m.textContent = "Use a new password of at least 10 characters."; return; }
+    if (!a || a.demo) { m.textContent = "Not available in the preview."; return; }
+    api("/api/applicants/" + a.id + "/password", {current: f.elements.current.value, password: f.elements.password.value})
+      .then(function(){ f.reset(); m.textContent = "Password changed. Your other devices were signed out."; })
+      .catch(function(err){ m.textContent = err.message; });
+  });
+  /* Show / hide password on every password box */
+  Array.prototype.forEach.call(document.querySelectorAll('input[type="password"]'), function(inp){
+    var b = document.createElement("button"); b.type = "button"; b.className = "linkbtn"; b.textContent = "Show password"; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){ var on = inp.type === "password"; inp.type = on ? "text" : "password"; b.textContent = on ? "Hide password" : "Show password"; b.setAttribute("aria-pressed", String(on)); });
+    inp.parentNode.insertBefore(b, inp.nextSibling);
+  });
   el("lf").addEventListener("submit", function(e){
     e.preventDefault();
     var f = e.target, m = el("lmsg"); m.textContent = "";
-    if (!f.elements.email.value.trim() || !f.elements.password.value) { m.textContent = "Enter your email and password."; return; }
+    if (!f.elements.email.value.trim() || !f.elements.password.value) { m.textContent = "Enter your email or username and your password."; return; }
     api("/api/login", {email: f.elements.email.value, password: f.elements.password.value}).then(function(d){
       save({id: d.id, token: d.token, type: d.type}); f.reset(); show(2); status(saved());
     }).catch(function(err){ m.textContent = err.offline ? "Log-in isn’t connected in this preview. It works on the live site." : err.message; });
@@ -803,6 +1113,7 @@ document.querySelectorAll(".tag").forEach(initCalc);
   function refreshAccount(){
     var a = saved(); el("acctIn").hidden = !a; el("acctOut").hidden = !!a;
     if (a) el("acctWho").textContent = (a.type === "business" ? "Business" : "Personal") + " account" + (a.demo ? " (preview)" : "");
+    el("goSell").hidden = !(a && a.type === "business");
     el("goOrders").hidden = !a;   // everyone with an account sees their orders, sellers and buyers alike
   }
   function openSettings(open){
@@ -1011,14 +1322,14 @@ document.querySelectorAll(".tag").forEach(initCalc);
     if (el("pImg").hidden) el("pInit").textContent = initialOf({nickname: nick, username: user});
   }
   function renderProfile(p){
-    profile = p; pending = undefined;
+    profile = p; pending = undefined; navName = p.nickname || p.username || ""; refreshNav();
     var f = el("pf").elements; f.nickname.value = p.nickname || ""; f.username.value = p.username || "";
     showAvatar(p.avatar); card(); el("pmsg").textContent = "";
   }
   function loadProfile(){
     var a = saved();
     if (a.demo) { renderProfile(demoProfile); return; }
-    api("/api/applicants/" + a.id + "/profile").then(renderProfile)
+    api("/api/applicants/" + a.id + "/profile").then(function(p){ renderProfile(p); shLoadBlocks(); })
       .catch(function(){ clear(); wantLogin = true; location.hash = "#join"; });
   }
   /* Crops the chosen photo to a square and re-saves it as a small JPEG. This also removes hidden data like location. */
@@ -1076,6 +1387,330 @@ document.querySelectorAll(".tag").forEach(initCalc);
     api("/api/applicants/" + a.id + "/profile", body).then(function(pr){ renderProfile(pr); m.textContent = "Saved."; })
       .catch(function(err){ m.textContent = err.message; });
   });
+
+  /* =====================================================================
+     SHOP, SELLING, POLICIES, REPORT AND BLOCK
+     ===================================================================== */
+  var shMeta = {categories: [], conditions: [], reasons: []}, shMetaP = null;
+  function shLoadMeta(){
+    if (!shMetaP) shMetaP = api("/api/shop/meta").then(function(m){ shMeta = m; return m; }).catch(function(){ shMetaP = null; return shMeta; });
+    return shMetaP;
+  }
+  function shFill(sel, list, first){
+    sel.innerHTML = "";
+    if (first) { var o0 = document.createElement("option"); o0.value = ""; o0.textContent = first; sel.appendChild(o0); }
+    list.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+  }
+  var SH_VIEWS = ["view-shop", "view-item", "view-seller", "view-sell", "view-legal"];
+  function shView(h){
+    var w = null, arg = "";
+    try {
+      if (h === "#shop") w = "shop";
+      else if (h.indexOf("#item=") === 0) { w = "item"; arg = h.slice(6); }
+      else if (h.indexOf("#seller=") === 0) { w = "seller"; arg = decodeURIComponent(h.slice(8)); }
+      else if (h === "#sell") w = "sell";
+      else if (h === "#terms" || h === "#privacy" || h === "#support") { w = "legal"; arg = h.slice(1); }
+    } catch(e){ w = null; }
+    SH_VIEWS.forEach(function(id){ el(id).hidden = !(w && id === "view-" + w); });
+    return w ? {w: w, arg: arg} : null;
+  }
+  function shLoad(v){
+    if (v.w === "shop") shOpenShop();
+    else if (v.w === "item") shOpenItem(parseInt(v.arg, 10));
+    else if (v.w === "seller") shOpenSeller(v.arg);
+    else if (v.w === "sell") shOpenSell();
+    else shOpenLegal(v.arg);
+  }
+
+  /* ---- policies ---- */
+  function shFillLegal(){
+    var L2 = (window.HEIRLOOM && window.HEIRLOOM.legal) || {}; Object.keys(L2).forEach(function(k){ if (L2[k]) LEGAL[k] = L2[k]; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-legal]"), function(n){ n.textContent = LEGAL[n.getAttribute("data-legal")] || ""; });
+    Array.prototype.forEach.call(document.querySelectorAll("footer[data-links]"), function(f){
+      f.innerHTML = "";
+      f.appendChild(document.createTextNode("© Heirloom"));
+      [["Terms", "#terms"], ["Privacy", "#privacy"], ["Support", "#support"]].forEach(function(l){
+        f.appendChild(document.createTextNode(" · ")); var a = document.createElement("a"); a.href = l[1]; a.textContent = l[0]; f.appendChild(a);
+      });
+    });
+  }
+  function shOpenLegal(which){
+    ["terms", "privacy", "support"].forEach(function(k){ el("lg-" + k).hidden = k !== which; });
+    el("legalTodo").hidden = !/YOUR/.test(LEGAL.owner + LEGAL.email + LEGAL.address);
+    document.title = {terms: "Terms of Use", privacy: "Privacy Policy", support: "Support"}[which] + " · Heirloom";
+  }
+  el("supChat").addEventListener("click", function(){ el("chat").hidden = false; el("chat").scrollIntoView(); });
+
+  /* ---- shop grid ---- */
+  var shS = {q: "", cat: "", sort: "new", page: 0};
+  function shPhoto(id, n){ return API_BASE + "/api/listings/" + id + "/photo/" + n; }
+  function shCard(it){
+    var a = node("a", "pc"); a.href = "#item=" + it.id;
+    var box = node("span", "pcimg");
+    if (it.photos > 0) { var im = node("img"); im.src = shPhoto(it.id, 0); im.alt = it.title; im.loading = "lazy"; box.appendChild(im); }
+    a.appendChild(box);
+    a.appendChild(node("strong", "", it.title));
+    a.appendChild(node("span", "pcprice", usd(it.priceCents) + (it.size ? " · " + it.size : "")));
+    a.appendChild(node("small", "", it.seller.brand || ("@" + it.seller.username)));
+    return a;
+  }
+  function shFetch(reset){
+    var grid = el("shopGrid"), m = el("shopMsg");
+    if (reset) { shS.page = 0; grid.innerHTML = ""; }
+    m.textContent = "Loading…"; el("shopMore").hidden = true;
+    api("/api/listings?q=" + encodeURIComponent(shS.q) + "&cat=" + encodeURIComponent(shS.cat) + "&sort=" + shS.sort + "&page=" + shS.page).then(function(d){
+      d.items.forEach(function(it){ grid.appendChild(shCard(it)); });
+      m.textContent = grid.children.length ? "" : (shS.q || shS.cat ? "Nothing matches that search." : "New pieces arrive here as our brands post them.");
+      el("shopMore").hidden = !d.more;
+    }).catch(function(err){ m.textContent = err.offline ? "The shop isn’t connected in this preview. It works on the live site." : err.message; });
+  }
+  function shOpenShop(){
+    document.title = "Shop · Heirloom";
+    shLoadMeta().then(function(){ var keep = el("shopCat").value; shFill(el("shopCat"), shMeta.categories, "All categories"); el("shopCat").value = keep; });
+    shFetch(true);
+  }
+  el("shopFilters").addEventListener("submit", function(e){
+    e.preventDefault(); shS.q = el("shopQ").value.trim(); shS.cat = el("shopCat").value; shS.sort = el("shopSort").value; shFetch(true);
+  });
+  el("shopMore").addEventListener("click", function(){ shS.page++; shFetch(false); });
+
+  /* ---- report and block (shared by item and seller pages) ---- */
+  function shNeedLogin(m){
+    var a = saved();
+    if (!a || a.demo) { m.textContent = "Please log in or create an account first."; return true; }
+    return false;
+  }
+  function shReportForm(box, kind, target, m){
+    box.innerHTML = "";
+    var f = node("form", "apply"); f.noValidate = true;
+    var l1 = node("label", "", "What’s wrong?"), sel = node("select"); shFill(sel, shMeta.reasons); l1.appendChild(sel); f.appendChild(l1);
+    var l2 = node("label", "", "Details (optional)"), ta = node("textarea"); ta.rows = 3; ta.maxLength = 500; l2.appendChild(ta); f.appendChild(l2);
+    var b = node("button", "btn", "Send report"); b.type = "submit"; f.appendChild(b);
+    f.addEventListener("submit", function(e){
+      e.preventDefault(); var a = saved(); if (shNeedLogin(m)) return;
+      b.disabled = true;
+      api("/api/applicants/" + a.id + "/reports", {kind: kind, target: target, reason: sel.value, detail: ta.value})
+        .then(function(){ box.innerHTML = ""; m.textContent = "Thank you. We review every report within 24 hours."; })
+        .catch(function(err){ m.textContent = err.message; b.disabled = false; });
+    });
+    box.appendChild(f);
+  }
+  function shBlockBtn(btn, username, m, after){
+    var armed = false, label = btn.textContent;
+    btn.onclick = function(){
+      if (shNeedLogin(m)) return;
+      if (!armed) { armed = true; btn.textContent = "Tap again to block @" + username; setTimeout(function(){ armed = false; btn.textContent = label; }, 6000); return; }
+      armed = false; btn.textContent = label;
+      api("/api/applicants/" + saved().id + "/blocks", {username: username}).then(function(){ m.textContent = "Blocked. You won’t see @" + username + " or their items."; after(); })
+        .catch(function(err){ m.textContent = err.message; });
+    };
+  }
+
+  /* ---- one item ---- */
+  var shItem = {id: 0, seller: "", quote: null};
+  function shOpenItem(id){
+    shItem = {id: id, seller: "", quote: null};
+    ["itTitle", "itPrice", "itMeta", "itDesc", "itMsg"].forEach(function(k){ el(k).textContent = ""; });
+    el("itMain").hidden = true; el("itThumbs").innerHTML = ""; el("quoteBox").hidden = true; el("shipForm").hidden = true; el("itReportBox").innerHTML = "";
+    el("itTitle").textContent = "Loading…";
+    shLoadMeta();
+    api("/api/listings/" + id).then(function(it){
+      shItem.seller = it.seller.username; document.title = it.title + " · Heirloom";
+      el("itTitle").textContent = it.title; el("itPrice").textContent = usd(it.priceCents);
+      el("itMeta").textContent = [it.category, it.size && "Size " + it.size, it.condition, it.qty > 1 ? it.qty + " available" : "1 available"].filter(Boolean).join(" · ");
+      el("itDesc").textContent = it.description;
+      var s = el("itSeller"); s.textContent = it.seller.brand || ("@" + it.seller.username); s.href = "#seller=" + encodeURIComponent(it.seller.username);
+      if (it.photos > 0) {
+        var main = el("itMain"); main.src = shPhoto(id, 0); main.alt = it.title; main.hidden = false;
+        for (var n = 0; n < it.photos; n++) (function(n){
+          var t = node("button", "th"); t.type = "button"; var im = node("img"); im.src = shPhoto(id, n); im.alt = "Photo " + (n + 1); t.appendChild(im);
+          t.addEventListener("click", function(){ main.src = shPhoto(id, n); }); el("itThumbs").appendChild(t);
+        })(n);
+      }
+      el("shipForm").hidden = false;
+      shBlockBtn(el("itBlock"), it.seller.username, el("itMsg"), function(){ location.hash = "#shop"; });
+    }).catch(function(err){
+      el("itTitle").textContent = err.offline ? "The shop isn’t connected in this preview." : "This item isn’t available";
+      el("itPrice").textContent = err.offline ? "It works on the live site." : "It may have sold or been removed.";
+    });
+  }
+  el("shipForm").addEventListener("submit", function(e){
+    e.preventDefault(); var f = e.target, m = el("itMsg"); m.textContent = "";
+    function v(n){ return f.elements[n].value.trim(); }
+    if (!v("name") || !v("street1") || !v("city") || !/^[A-Za-z]{2}$/.test(v("state")) || !/^\\d{5}(-\\d{4})?$/.test(v("zip"))) { m.textContent = "Check the address: name, street, city, 2-letter state and ZIP code."; return; }
+    if (!/^\\S+@\\S+\\.\\S+$/.test(v("email"))) { m.textContent = "Enter a valid email for your receipt."; return; }
+    var btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Getting your price…";
+    api("/api/listings/" + shItem.id + "/quote", {address: {name: v("name"), street1: v("street1"), street2: v("street2"), city: v("city"), state: v("state"), zip: v("zip")}, email: v("email")}).then(function(q){
+      shItem.quote = q;
+      el("qItem").textContent = usd(q.itemCents); el("qShip").textContent = usd(q.shipCents);
+      el("qSvc").textContent = q.service + (q.days ? " (about " + q.days + " days)" : "");
+      el("qNote").textContent = (q.estimate ? "Estimated shipping. " : "") + (q.taxAtCheckout ? "Sales tax, where it applies, is added on the next page." : "Your total is shown on the next page.");
+      el("quoteBox").hidden = false; f.hidden = true;
+    }).catch(function(err){ m.textContent = err.message; }).then(function(){ btn.disabled = false; btn.textContent = "Get shipping price"; });
+  });
+  el("qEdit").addEventListener("click", function(){ el("quoteBox").hidden = true; el("shipForm").hidden = false; shItem.quote = null; });
+  el("buyBtn").addEventListener("click", function(){
+    var b = this, m = el("itMsg"); if (!shItem.quote) return; b.disabled = true; m.textContent = "";
+    api("/api/listings/" + shItem.id + "/checkout", {quoteId: shItem.quote.quoteId}).then(function(d){ go(d.url); })
+      .catch(function(err){ m.textContent = err.message; }).then(function(){ b.disabled = false; });
+  });
+  el("itReport").addEventListener("click", function(){ if (shNeedLogin(el("itMsg"))) return; shLoadMeta().then(function(){ shReportForm(el("itReportBox"), "listing", shItem.id, el("itMsg")); }); });
+  el("itShare").addEventListener("click", function(){
+    var url = location.origin + "/#item=" + shItem.id, m = el("itMsg");
+    if (navigator.share) navigator.share({title: el("itTitle").textContent, url: url}).catch(function(){});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ m.textContent = "Link copied."; }, function(){ m.textContent = url; });
+    else m.textContent = url;
+  });
+
+  /* ---- a seller's page ---- */
+  var shSeller = "";
+  function shOpenSeller(u){
+    shSeller = u; el("slGrid").innerHTML = ""; el("slMsg").textContent = ""; el("slReportBox").innerHTML = "";
+    el("slName").textContent = "Loading…"; el("slUser").textContent = ""; el("slImg").hidden = true; el("slInit").textContent = "";
+    shLoadMeta();
+    api("/api/sellers/" + encodeURIComponent(u)).then(function(s){
+      var name = s.brand || s.nickname || "@" + s.username; document.title = name + " · Heirloom";
+      el("slName").textContent = name; el("slUser").textContent = "@" + s.username;
+      if (s.avatar) { el("slImg").src = s.avatar; el("slImg").hidden = false; } else el("slInit").textContent = name.replace(/^@/, "").charAt(0).toUpperCase();
+      s.items.forEach(function(it){ el("slGrid").appendChild(shCard(it)); });
+      if (!s.items.length) el("slMsg").textContent = "No items right now.";
+      shBlockBtn(el("slBlock"), s.username, el("slMsg"), function(){ location.hash = "#shop"; });
+    }).catch(function(err){ el("slName").textContent = err.offline ? "The shop isn’t connected in this preview." : "This seller isn’t available."; });
+  }
+  el("slReport").addEventListener("click", function(){ if (shNeedLogin(el("slMsg"))) return; shLoadMeta().then(function(){ shReportForm(el("slReportBox"), "user", shSeller, el("slMsg")); }); });
+
+  /* ---- selling ---- */
+  var shPhotos = [];
+  function shResize(file){
+    return new Promise(function(resolve, reject){
+      if (!/^image\\//.test(file.type)) return reject(new Error("Choose image files."));
+      var rd = new FileReader();
+      rd.onerror = function(){ reject(new Error("We couldn’t read that file.")); };
+      rd.onload = function(){
+        var img = new Image();
+        img.onerror = function(){ reject(new Error("We couldn’t open that image. Try a JPG or PNG.")); };
+        img.onload = function(){
+          var k = Math.min(1, 1100 / Math.max(img.width, img.height)), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+          var q = 0.85, out = c.toDataURL("image/jpeg", q);
+          while (out.length * 0.75 > 560 * 1024 && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+          if (out.length * 0.75 > 560 * 1024) return reject(new Error("That photo is too detailed. Try another."));
+          resolve(out);
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+  function shRenderThumbs(){
+    var box = el("sThumbs"); box.innerHTML = "";
+    shPhotos.forEach(function(src, i){
+      var t = node("span", "th"), im = node("img"); im.src = src; im.alt = "Photo " + (i + 1); t.appendChild(im);
+      var x = node("button", "linkbtn", "Remove"); x.type = "button"; x.addEventListener("click", function(){ shPhotos.splice(i, 1); shRenderThumbs(); });
+      t.appendChild(x); box.appendChild(t);
+    });
+    el("sPick").hidden = shPhotos.length >= 4;
+  }
+  el("sPick").addEventListener("click", function(){ el("sFile").click(); });
+  el("sFile").addEventListener("change", function(){
+    var files = Array.prototype.slice.call(this.files, 0, 4 - shPhotos.length), m = el("sMsg"); this.value = ""; m.textContent = "";
+    files.reduce(function(p, f){ return p.then(function(){ return shResize(f).then(function(s){ shPhotos.push(s); shRenderThumbs(); }); }); }, Promise.resolve())
+      .catch(function(err){ m.textContent = err.message; });
+  });
+  function shOpenSell(){
+    var a = saved();
+    if (!a || a.demo) { wantLogin = true; location.hash = "#join"; return; }
+    document.title = "Sell · Heirloom"; el("sMsg").textContent = "";
+    shLoadMeta().then(function(){ shFill(el("sCat"), shMeta.categories, "Choose a category"); shFill(el("sCond"), shMeta.conditions, "Choose a condition"); });
+    var list = el("sellList"); list.innerHTML = ""; el("sf").hidden = true;
+    function row(done, text, href){ var li = node("li", "", (done ? "Done: " : "To do: ") + text + " "); if (!done && href) { var l = node("a", "", "Set up"); l.href = href; li.appendChild(l); } list.appendChild(li); }
+    Promise.all([api("/api/applicants/" + a.id + "/status"), api("/api/applicants/" + a.id + "/ship-from").catch(function(){ return {}; }), api("/api/applicants/" + a.id + "/payouts").catch(function(){ return {}; })]).then(function(r){
+      var ok = r[0].type === "business" && r[0].review === "approved";
+      row(ok, r[0].type === "business" ? "Your business is approved" : "A business account (personal accounts can buy but not sell)", "#join");
+      row(!!(r[1] && r[1].street1), "Add the address you ship from", "#orders");
+      row(!!(r[2] && r[2].ready), "Set up payouts so you can be paid", "#orders");
+      el("sf").hidden = !ok; if (ok) shMyItems();
+    }).catch(function(){ list.appendChild(node("li", "", "We couldn’t load your account. Try again.")); });
+  }
+  el("sf").addEventListener("submit", function(e){
+    e.preventDefault(); var f = e.target, m = el("sMsg"), a = saved(); m.textContent = "";
+    function v(n){ return f.elements[n].value; }
+    var price = Math.round(parseFloat(v("price")) * 100);
+    if (!v("title").trim()) { m.textContent = "Add a title."; return; }
+    if (!v("category")) { m.textContent = "Choose a category."; return; }
+    if (!v("condition")) { m.textContent = "Choose a condition."; return; }
+    if (!(price >= 100)) { m.textContent = "Enter a price of at least $1."; return; }
+    if (!(parseInt(v("weight"), 10) >= 1)) { m.textContent = "Enter the packed weight in ounces."; return; }
+    if (!shPhotos.length) { m.textContent = "Add at least one photo."; return; }
+    var b = el("sBtn"); b.disabled = true; b.textContent = "Posting…";
+    api("/api/applicants/" + a.id + "/listings", {title: v("title"), description: v("description"), category: v("category"), condition: v("condition"), size: v("size"),
+      priceCents: price, qty: v("qty"), weightOz: v("weight"), lengthIn: v("len"), widthIn: v("wid"), heightIn: v("hei"), photos: shPhotos}).then(function(d){
+      f.reset(); shPhotos = []; shRenderThumbs(); m.textContent = "Posted. "; var l = node("a", "", "See it in the shop"); l.href = "#item=" + d.id; m.appendChild(l); shMyItems();
+    }).catch(function(err){ m.textContent = err.message; }).then(function(){ b.disabled = false; b.textContent = "Post item"; });
+  });
+  function shMyItems(){
+    var a = saved(), box = el("myItems");
+    api("/api/applicants/" + a.id + "/listings").then(function(list){
+      box.innerHTML = "";
+      if (!list.length) { box.appendChild(node("p", "", "Nothing posted yet.")); return; }
+      list.forEach(function(it){
+        var row = node("div", "card myitem");
+        row.appendChild(node("strong", "", it.title));
+        row.appendChild(node("p", "hint", usd(it.priceCents) + " · " + it.qty + " in stock · " + (it.removed ? "Removed by Heirloom" : it.active ? (it.qty > 0 ? "Live" : "Sold out") : "Hidden")));
+        var f = node("div", "prow"), pr = node("input"), q = node("input");
+        pr.type = "number"; pr.step = "0.01"; pr.min = "1"; pr.value = (it.priceCents / 100).toFixed(2); pr.setAttribute("aria-label", "Price in dollars");
+        q.type = "number"; q.min = "0"; q.max = "99"; q.value = it.qty; q.setAttribute("aria-label", "Quantity");
+        var save = node("button", "btn", "Save"), hide = node("button", "linkbtn", it.active ? "Hide" : "Show"), del = node("button", "linkbtn", "Delete");
+        [pr, q, save, hide, del].forEach(function(n){ if (n.tagName === "BUTTON") n.type = "button"; f.appendChild(n); });
+        row.appendChild(f); var msg = node("p", "msg"); row.appendChild(msg);
+        function put(body, ok){ api("/api/applicants/" + a.id + "/listings/" + it.id, body, "PUT").then(function(){ shMyItems(); }).catch(function(err){ msg.textContent = err.message; }); }
+        save.addEventListener("click", function(){ put({priceCents: Math.round(parseFloat(pr.value) * 100), qty: q.value}); });
+        hide.addEventListener("click", function(){ put({active: !it.active}); });
+        var armed = false;
+        del.addEventListener("click", function(){
+          if (!armed) { armed = true; del.textContent = "Tap again to delete"; setTimeout(function(){ armed = false; del.textContent = "Delete"; }, 6000); return; }
+          api("/api/applicants/" + a.id + "/listings/" + it.id, undefined, "DELETE").then(function(){ shMyItems(); }).catch(function(err){ msg.textContent = err.message; });
+        });
+        box.appendChild(row);
+      });
+    }).catch(function(){});
+  }
+
+  /* ---- blocked accounts (on the profile page) ---- */
+  function shLoadBlocks(){
+    var a = saved(), box = el("blkList"); if (!a || a.demo) { box.innerHTML = ""; return; }
+    api("/api/applicants/" + a.id + "/blocks").then(function(list){
+      box.innerHTML = "";
+      if (!list.length) { box.appendChild(node("p", "hint", "You haven’t blocked anyone.")); return; }
+      list.forEach(function(u){
+        var r = node("div", "prow"); r.appendChild(node("span", "", (u.nickname ? u.nickname + " " : "") + "@" + u.username));
+        var b = node("button", "linkbtn", "Unblock"); b.type = "button";
+        b.addEventListener("click", function(){ api("/api/applicants/" + a.id + "/blocks/" + encodeURIComponent(u.username), undefined, "DELETE").then(shLoadBlocks); });
+        r.appendChild(b); box.appendChild(r);
+      });
+    }).catch(function(){});
+  }
+
+  /* ---- download my data ---- */
+  el("exportBtn").addEventListener("click", function(){
+    var a = saved(), m = el("acctMsg"), box = el("exportBox"); m.textContent = ""; if (!a || a.demo) { m.textContent = "Not available in the preview."; return; }
+    api("/api/applicants/" + a.id + "/export").then(function(d){
+      var txt = JSON.stringify(d, null, 2); box.hidden = false; el("exportTxt").value = txt;
+      m.textContent = "Your data is below. Tap Copy and paste it somewhere safe.";
+    }).catch(function(err){ m.textContent = err.message; });
+  });
+  el("exportCopy").addEventListener("click", function(){
+    var t = el("exportTxt"); t.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(function(){ el("acctMsg").textContent = "Copied."; }, function(){ document.execCommand && document.execCommand("copy"); });
+    else document.execCommand && document.execCommand("copy");
+  });
+
+  /* ---- the drawer closes when you follow one of its links ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("#settings a[href^='#']"), function(l){
+    l.addEventListener("click", function(){ el("settings").hidden = true; el("scrim").hidden = true; });
+  });
+  shFillLegal();
 
   route();
 })();
@@ -1141,11 +1776,21 @@ input,textarea{font:inherit;width:100%;padding:.6rem;border:1.5px solid var(--li
       <strong id="count"></strong>
       <button class="ghost" id="refresh" type="button">Refresh</button>
       <button class="ghost" id="lock" type="button">Lock</button>
-      <span class="bar"><button id="tabSupport" type="button">Support</button><button class="ghost" id="tabOrders" type="button">Orders</button></span>
+      <span class="bar"><button id="tabSupport" type="button">Support</button><button class="ghost" id="tabOrders" type="button">Orders</button><button class="ghost" id="tabReports" type="button">Reports</button><button class="ghost" id="tabPeople" type="button">Applicants</button></span>
     </div>
     <div id="supportPane" class="cols">
       <ul id="list"></ul>
       <section id="thread"><p class="sub">Pick a request to read it.</p></section>
+    </div>
+    <div id="peoplePane" hidden>
+      <div class="bar"><strong id="peopleNote"></strong></div>
+      <ul id="peopleList" class="olist"></ul>
+    </div>
+    <div id="reportsPane" hidden>
+      <div class="bar"><strong id="reportsNote"></strong></div>
+      <ul id="reportList" class="olist"></ul>
+      <h2>Suspended accounts</h2>
+      <ul id="suspList" class="olist"></ul>
     </div>
     <div id="ordersPane" hidden>
       <div class="bar"><strong id="ordersNote"></strong><button class="ghost" id="runJobs" type="button">Run checks now</button></div>
@@ -1227,7 +1872,7 @@ function load(){
 }
 function start(){
   $("login").hidden = true; $("app").hidden = false; load();
-  clearInterval(timer); timer = setInterval(function(){ load(); if (!$("ordersPane").hidden) loadOrders(); }, 30000);
+  clearInterval(timer); timer = setInterval(function(){ load(); if (!$("ordersPane").hidden) loadOrders(); if (!$("reportsPane").hidden) loadReports(); }, 30000);
 }
 $("login").addEventListener("submit", function(e){
   e.preventDefault(); tok = $("tok").value.trim(); $("tok").value = ""; if (!tok) return;
@@ -1267,11 +1912,92 @@ function renderOrders(list){
   });
 }
 function loadOrders(){ api("/api/admin/orders").then(renderOrders).catch(function(e){ if (e.message === "auth") lock("Locked. Enter the token again."); }); }
-function tab(name){
-  $("supportPane").hidden = name !== "support"; $("ordersPane").hidden = name !== "orders";
-  $("tabSupport").className = name === "support" ? "" : "ghost"; $("tabOrders").className = name === "orders" ? "" : "ghost";
-  if (name === "orders") loadOrders();
+/* ---- Applicants: approve or reject sellers ---- */
+function renderPeople(list){
+  var ul = $("peopleList"); ul.innerHTML = "";
+  var todo = list.filter(function(a){ return a.account_type === "business" && a.review_status === "pending"; });
+  $("peopleNote").textContent = todo.length + " businesses waiting · " + list.length + " accounts";
+  list.sort(function(a, b){ return (b.account_type === "business" && b.review_status === "pending") - (a.account_type === "business" && a.review_status === "pending"); });
+  list.forEach(function(a){
+    var li = el("li", "ocard");
+    li.appendChild(el("strong", "", "#" + a.id + " · @" + a.username + " · " + a.account_type + (a.brand_name ? " · " + a.brand_name : "")));
+    li.appendChild(el("span", "sub", a.full_name + " · " + a.email + " · joined " + whenAny(a.created_at)));
+    li.appendChild(el("span", a.review_status === "pending" ? "warn" : "sub", "ID check: " + a.verification_status + " · Review: " + a.review_status));
+    if (a.link) li.appendChild(el("span", "sub", "Link: " + a.link));
+    if (a.products) li.appendChild(el("span", "sub", a.products));
+    if (a.account_type === "business" && a.review_status !== "approved") {
+      var row = el("div", "bar");
+      function dec(label, decision, force, confirm){
+        var b = el("button", "ghost", label), armed = false;
+        b.addEventListener("click", function(){
+          if (confirm && !armed) { armed = true; b.textContent = "Tap again: " + label; setTimeout(function(){ armed = false; b.textContent = label; }, 5000); return; }
+          api("/api/admin/applicants/" + a.id + "/review", {decision: decision, force: force}).then(loadPeople).catch(function(){ b.textContent = "Not allowed (ID not verified)"; });
+        });
+        row.appendChild(b);
+      }
+      dec("Approve", "approved", false, false);
+      if (a.verification_status !== "verified") dec("Approve without ID check", "approved", true, true);
+      dec("Reject", "rejected", false, true);
+      li.appendChild(row);
+    }
+    ul.appendChild(li);
+  });
 }
+function loadPeople(){ api("/api/admin/applicants").then(renderPeople).catch(function(e){ if (e.message === "auth") lock("Locked. Enter the token again."); }); }
+
+/* ---- Reports: items and people that users flagged (review within 24 hours) ---- */
+function renderReports(list){
+  var ul = $("reportList"); ul.innerHTML = "";
+  var open = list.filter(function(r){ return r.status === "open"; }).length;
+  $("reportsNote").textContent = open + " to review · " + list.length + " reports";
+  if (!list.length) ul.appendChild(el("li", "sub", "No reports."));
+  list.forEach(function(r){
+    var li = el("li", "ocard");
+    li.appendChild(el("strong", "", "#" + r.id + " · " + (r.kind === "listing" ? "Item: " : "Person: ") + r.target + " · " + (r.status === "open" ? "OPEN" : r.resolution)));
+    li.appendChild(el("span", "warn", r.reason));
+    if (r.detail) li.appendChild(el("span", "", r.detail));
+    li.appendChild(el("span", "sub", "Reported by " + r.reporter + " · " + whenAny(r.created_at) + (r.seller ? " · seller @" + r.seller : "")));
+    if (r.kind === "listing" && r.listing) { var v = el("a", "", "Open the item"); v.href = "/#item=" + r.listing; li.appendChild(v); }
+    if (r.status === "open") {
+      var row = el("div", "bar");
+      function act(label, action, confirm){
+        var b = el("button", "ghost", label), armed = false;
+        b.addEventListener("click", function(){
+          if (confirm && !armed) { armed = true; b.textContent = "Tap again: " + label; setTimeout(function(){ armed = false; b.textContent = label; }, 5000); return; }
+          api("/api/admin/reports/" + r.id + "/resolve", {action: action}).then(loadReports).catch(function(){ b.textContent = "Failed"; });
+        });
+        row.appendChild(b);
+      }
+      if (r.kind === "listing") act("Remove item", "remove_listing", true);
+      act("Suspend account", "suspend_user", true);
+      act("Dismiss", "dismiss", false);
+      li.appendChild(row);
+    }
+    ul.appendChild(li);
+  });
+}
+function loadReports(){
+  api("/api/admin/reports").then(renderReports).catch(function(e){ if (e.message === "auth") lock("Locked. Enter the token again."); });
+  api("/api/admin/suspended").then(function(list){
+    var ul = $("suspList"); ul.innerHTML = "";
+    if (!list.length) ul.appendChild(el("li", "sub", "Nobody is suspended."));
+    list.forEach(function(u){
+      var li = el("li", "ocard"), b = el("button", "ghost", "Lift suspension");
+      li.appendChild(el("strong", "", "@" + u.username));
+      b.addEventListener("click", function(){ api("/api/admin/users/" + u.id + "/unsuspend", {}).then(loadReports); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }).catch(function(){});
+}
+function tab(name){
+  $("supportPane").hidden = name !== "support"; $("ordersPane").hidden = name !== "orders"; $("reportsPane").hidden = name !== "reports"; $("peoplePane").hidden = name !== "people";
+  $("tabSupport").className = name === "support" ? "" : "ghost"; $("tabOrders").className = name === "orders" ? "" : "ghost"; $("tabReports").className = name === "reports" ? "" : "ghost"; $("tabPeople").className = name === "people" ? "" : "ghost";
+  if (name === "orders") loadOrders();
+  if (name === "reports") loadReports();
+  if (name === "people") loadPeople();
+}
+$("tabPeople").addEventListener("click", function(){ tab("people"); });
+$("tabReports").addEventListener("click", function(){ tab("reports"); });
 $("tabSupport").addEventListener("click", function(){ tab("support"); });
 $("tabOrders").addEventListener("click", function(){ tab("orders"); });
 $("runJobs").addEventListener("click", function(){ api("/api/admin/jobs/run", {}).then(function(){ loadOrders(); }); });
@@ -1290,14 +2016,16 @@ if (tok) start();
 
 // ---- Edit these ----
 const FEE = { tiers: [{ from: 0, rate: 0.08 }, { from: 200000, rate: 0.06 }, { from: 1000000, rate: 0.04 }], procPct: 0.029, procFixed: 30 }; // from = last month's sales in cents
-// What the buyer pays for shipping, by parcel weight. These are placeholders: set them from real USPS prices and watch the
-// "label cost" column in your admin orders list, because you pay the actual label cost.
-const SHIP_TIERS = [{ maxOz: 16, cents: 600 }, { maxOz: 48, cents: 1100 }, { maxOz: 80, cents: 1600 }];
+// Shipping is quoted live from USPS through Shippo for each buyer's address (see /quote below).
+// This weight table is only a backup price, used if Shippo can't be reached. Keep it a little generous.
+const SHIP_TIERS = [{ maxOz: 16, cents: 700 }, { maxOz: 48, cents: 1300 }, { maxOz: 80, cents: 1900 }];
 const REFCHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 module.exports = function mountOrders(c) {
-  const { app, db, stripe, seal, open, sha, same, limit, owner, sessionOf, admin, log, express, crypto, makeTicket } = c;
-  const { BASE_URL, SHIPPO_API_KEY, SHIPPO_WEBHOOK_TOKEN, SHIPPO_URL = 'https://api.goshippo.com', PAYOUT_HOLD_DAYS = 3 } = c.env;
+  const { app, db, stripe, seal, open, sha, same, limit, owner, sessionOf, admin, log, express, crypto, makeTicket, alertMe, sendMail } = c;
+  const { BASE_URL, SHIPPO_API_KEY, SHIPPO_WEBHOOK_TOKEN, SHIPPO_URL = 'https://api.goshippo.com', PAYOUT_HOLD_DAYS = 3,
+    STRIPE_TAX, STRIPE_TAX_CODE = 'txcd_99999999', SHIP_MARKUP_PCT = 0, SHIP_HANDLING_CENTS = 0 } = c.env;
+  const TAX_ON = STRIPE_TAX === 'on';
   const HOLD_MS = Number(PAYOUT_HOLD_DAYS) * 864e5;
 
   for (const col of ['stripe_account_id TEXT', 'ship_from_enc TEXT']) {
@@ -1323,7 +2051,7 @@ CREATE TABLE IF NOT EXISTS orders (
   commission_cents INTEGER, processing_cents INTEGER, seller_cents INTEGER, transfer_id TEXT, paid_out_at TEXT
 );\`);
 
-  for (const col of ['buyer_id INTEGER', 'platform TEXT']) {
+  for (const col of ['buyer_id INTEGER', 'platform TEXT', 'buyer_token_enc TEXT', 'tax_cents INTEGER']) {
     try { db.exec('ALTER TABLE orders ADD COLUMN ' + col); } catch { /* already there */ }
   }
 
@@ -1392,49 +2120,71 @@ CREATE TABLE IF NOT EXISTS orders (
     } catch { res.json({ ready: false, started: true }); }
   });
 
-  // ---- Listings (the shop pages come next; this is the server side) ----
-  app.post('/api/applicants/:id/listings', limit(30), owner, (req, res) => {
-    if (req.a.account_type !== 'business' || req.a.review_status !== 'approved')
-      return res.status(403).json({ error: 'Only approved business accounts can list items.' });
-    const b = req.body || {}, title = clean(b.title, 120), price = Math.round(Number(b.priceCents)), oz = Math.round(Number(b.weightOz));
-    const dim = (k, d) => Math.min(60, Math.max(1, Math.round(Number(b[k])) || d));
-    if (!title || !(price >= 100 && price <= 500000) || !(oz >= 1 && oz <= 80))
-      return res.status(400).json({ error: 'Add a title, a price from $1 to $5,000, and a weight up to 80 oz.' });
-    const r = db.prepare('INSERT INTO listings(seller_id,title,price_cents,weight_oz,length_in,width_in,height_in) VALUES(?,?,?,?,?,?,?)')
-      .run(req.a.id, title, price, oz, dim('lengthIn', 12), dim('widthIn', 10), dim('heightIn', 3));
-    res.json({ id: Number(r.lastInsertRowid), shipCents: shipFor(oz) });
-  });
-  app.get('/api/listings/:id', (req, res) => {
-    const l = db.prepare('SELECT * FROM listings WHERE id=? AND active=1').get(Number(req.params.id));
-    if (!l) return res.sendStatus(404);
-    res.json({ id: l.id, title: l.title, priceCents: l.price_cents, shipCents: shipFor(l.weight_oz) });
+  // ---- Real shipping price: the cheapest USPS rate for this parcel, from the seller to this buyer's address ----
+  db.exec(\`CREATE TABLE IF NOT EXISTS quotes (
+    id TEXT PRIMARY KEY, listing_id INTEGER NOT NULL, to_enc TEXT NOT NULL, email_enc TEXT NOT NULL,
+    ship_cents INTEGER NOT NULL, service TEXT, estimate INTEGER NOT NULL DEFAULT 0, expires TEXT NOT NULL
+  );\`);
+  const LIVE = "l.active=1 AND l.removed=0 AND l.qty>0 AND a.review_status='approved' AND a.suspended=0 AND a.ship_from_enc IS NOT NULL";
+  const liveListing = id => db.prepare(\`SELECT l.*, a.ship_from_enc AS sf, a.email_enc AS seller_email FROM listings l JOIN applicants a ON a.id=l.seller_id WHERE l.id=? AND \${LIVE}\`).get(Number(id));
+  const blocked = (a, b) => !!(a && b && db.prepare('SELECT 1 FROM blocks WHERE (blocker_id=? AND blocked_id=?) OR (blocker_id=? AND blocked_id=?)').get(a, b, b, a));
+  app.post('/api/listings/:id/quote', limit(40), async (req, res) => {
+    const l = liveListing(req.params.id), me = sessionOf(req.get('x-id'), req.get('x-token'));
+    if (!l || (me && blocked(me.id, l.seller_id))) return res.status(409).json({ error: 'This item isn’t available right now.' });
+    const to = cleanAddr(req.body?.address || {}), email = clean(req.body?.email, 200).toLowerCase();
+    if (!to) return res.status(400).json({ error: 'Check the address: name, street, city, 2-letter state and ZIP code are needed.' });
+    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return res.status(400).json({ error: 'Enter your email so we can send your receipt.' });
+    let ship = shipFor(l.weight_oz), service = 'USPS shipping', days = null, estimate = true;
+    if (SHIPPO_API_KEY) {
+      try {
+        const from = JSON.parse(open(l.sf));
+        const sh = await shippo('POST', '/shipments/', { address_from: { ...from, country: 'US' }, address_to: { ...to, country: 'US' },
+          parcels: [{ length: String(l.length_in), width: String(l.width_in), height: String(l.height_in), distance_unit: 'in', weight: String(l.weight_oz), mass_unit: 'oz' }], async: false });
+        const rate = (sh.rates || []).filter(r => r.provider === 'USPS').sort((a, b) => a.amount - b.amount)[0];
+        if (rate) {
+          ship = Math.ceil(Number(rate.amount) * 100 * (1 + Number(SHIP_MARKUP_PCT) / 100)) + Math.round(Number(SHIP_HANDLING_CENTS));
+          service = 'USPS ' + (rate.servicelevel?.name || 'shipping'); days = rate.estimated_days || null; estimate = false;
+        }
+      } catch { /* fall back to the weight table below */ }
+    }
+    const id = crypto.randomBytes(16).toString('hex');
+    db.prepare('INSERT INTO quotes(id,listing_id,to_enc,email_enc,ship_cents,service,estimate,expires) VALUES(?,?,?,?,?,?,?,?)')
+      .run(id, l.id, seal(JSON.stringify({ ...to, country: 'US' })), seal(email), ship, service, estimate ? 1 : 0, new Date(Date.now() + 30 * 60000).toISOString());
+    res.json({ quoteId: id, itemCents: l.price_cents, shipCents: ship, service, days, estimate, taxAtCheckout: TAX_ON });
   });
 
   // ---- Checkout: the buyer pays; the money waits on your Stripe balance ----
   app.post('/api/listings/:id/checkout', limit(20), async (req, res) => {
     if (!stripe) return res.status(503).json({ error: 'Checkout isn’t set up yet.' });
-    const l = db.prepare('SELECT * FROM listings WHERE id=? AND active=1').get(Number(req.params.id));
-    const seller = l && db.prepare('SELECT * FROM applicants WHERE id=?').get(l.seller_id);
-    if (!l || !seller || seller.review_status !== 'approved' || !seller.ship_from_enc)
-      return res.status(409).json({ error: 'This item isn’t available right now.' });
-    const ship = shipFor(l.weight_oz), ref = newRef(), token = crypto.randomBytes(24).toString('hex');
+    const l = liveListing(req.params.id);
+    const q = l && db.prepare('SELECT * FROM quotes WHERE id=? AND listing_id=? AND expires>?').get(String(req.body?.quoteId || ''), l.id, new Date().toISOString());
     const buyer = sessionOf(req.get('x-id'), req.get('x-token'));   // signed in? then the order belongs to their account on every device
-    db.prepare('INSERT INTO orders(ref,listing_id,seller_id,title,item_cents,ship_cents,weight_oz,length_in,width_in,height_in,buyer_token_hash,buyer_id,platform) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      .run(ref, l.id, l.seller_id, l.title, l.price_cents, ship, l.weight_oz, l.length_in, l.width_in, l.height_in, sha(token), buyer ? buyer.id : null, platformOf(req));
+    if (!l || (buyer && blocked(buyer.id, l.seller_id))) return res.status(409).json({ error: 'This item isn’t available right now.' });
+    if (!q) return res.status(400).json({ error: 'Your shipping price expired. Get it again to continue.' });
+    const ship = q.ship_cents, ref = newRef(), token = crypto.randomBytes(24).toString('hex'), to = JSON.parse(open(q.to_enc)), email = open(q.email_enc);
+    db.prepare('INSERT INTO orders(ref,listing_id,seller_id,title,item_cents,ship_cents,weight_oz,length_in,width_in,height_in,buyer_token_hash,buyer_token_enc,buyer_id,platform,ship_to_enc,buyer_email_enc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .run(ref, l.id, l.seller_id, l.title, l.price_cents, ship, l.weight_oz, l.length_in, l.width_in, l.height_in, sha(token), seal(token), buyer ? buyer.id : null, platformOf(req), q.to_enc, q.email_enc);
     try {
+      // The buyer's address is attached to a Stripe customer, so sales tax is worked out for exactly where the parcel goes
+      const customer = await stripe.customers.create({ email, name: to.name, metadata: { order_ref: ref },
+        shipping: { name: to.name, address: { line1: to.street1, line2: to.street2 || undefined, city: to.city, state: to.state, postal_code: to.zip, country: 'US' } } });
+      const tax = TAX_ON ? { tax_behavior: 'exclusive' } : {};
       const s = await stripe.checkout.sessions.create({
-        mode: 'payment', client_reference_id: ref, metadata: { order_ref: ref },
-        line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: l.price_cents, product_data: { name: l.title } } }],
-        shipping_address_collection: { allowed_countries: ['US'] },
-        shipping_options: [{ shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: ship, currency: 'usd' }, display_name: 'USPS shipping' } }],
+        mode: 'payment', customer: customer.id, client_reference_id: ref, metadata: { order_ref: ref },
+        line_items: [
+          { quantity: 1, price_data: { currency: 'usd', unit_amount: l.price_cents, ...tax, product_data: { name: l.title, ...(TAX_ON ? { tax_code: STRIPE_TAX_CODE } : {}) } } },
+          { quantity: 1, price_data: { currency: 'usd', unit_amount: ship, ...tax, product_data: { name: q.service || 'USPS shipping', ...(TAX_ON ? { tax_code: 'txcd_92010001' } : {}) } } }],
+        ...(TAX_ON ? { automatic_tax: { enabled: true } } : {}),
         payment_intent_data: { transfer_group: ref, metadata: { order_ref: ref } },
         success_url: platformOf(req) === 'ios' ? \`\${BASE_URL}/app-return?go=order&order=\${ref}&t=\${token}\` : \`\${BASE_URL}/?order=\${ref}&t=\${token}#order\`,
-        cancel_url: platformOf(req) === 'ios' ? \`\${BASE_URL}/app-return\` : \`\${BASE_URL}/\`
+        cancel_url: platformOf(req) === 'ios' ? \`\${BASE_URL}/app-return\` : \`\${BASE_URL}/#item=\${l.id}\`
       });
       db.prepare('UPDATE orders SET checkout_session_id=? WHERE ref=?').run(s.id, ref);
+      db.prepare('DELETE FROM quotes WHERE id=?').run(q.id);
       res.json({ url: s.url });
-    } catch {
+    } catch (e) {
       db.prepare("DELETE FROM orders WHERE ref=? AND status='awaiting_payment'").run(ref);
+      if (TAX_ON) alertMe('Checkout failed with tax on', 'Stripe refused a checkout while STRIPE_TAX=on. Check Stripe Tax setup (head office address, product tax code). ' + String(e.message).slice(0, 160), 'taxfail', true);
       res.status(502).json({ error: 'Could not start checkout. Try again.' });
     }
   });
@@ -1445,13 +2195,25 @@ CREATE TABLE IF NOT EXISTS orders (
     if (!ref || s.payment_status !== 'paid') return;
     const o = db.prepare('SELECT * FROM orders WHERE ref=?').get(ref);
     if (!o || o.status !== 'awaiting_payment') return;   // already handled
-    const sd = s.collected_information?.shipping_details || s.shipping_details || {}, ad = sd.address || {};
-    const to = { name: sd.name || s.customer_details?.name || 'Customer', street1: ad.line1 || '', street2: ad.line2 || '', city: ad.city || '',
-      state: ad.state || '', zip: ad.postal_code || '', country: 'US', phone: s.customer_details?.phone || '' };
     const { commission, processing, seller } = split(o.item_cents, rateFor(o.seller_id));
-    db.prepare("UPDATE orders SET status='paid', paid_at=?, payment_intent=?, buyer_email_enc=?, ship_to_enc=?, commission_cents=?, processing_cents=?, seller_cents=? WHERE ref=? AND status='awaiting_payment'")
-      .run(new Date().toISOString(), String(s.payment_intent || ''), seal(s.customer_details?.email || ''), seal(JSON.stringify(to)), commission, processing, seller, ref);
+    db.prepare("UPDATE orders SET status='paid', paid_at=?, payment_intent=?, buyer_email_enc=COALESCE(buyer_email_enc, ?), commission_cents=?, processing_cents=?, seller_cents=?, tax_cents=? WHERE ref=? AND status='awaiting_payment'")
+      .run(new Date().toISOString(), String(s.payment_intent || ''), seal(s.customer_details?.email || ''), commission, processing, seller, Number(s.total_details?.amount_tax) || 0, ref);
+    // One item, one buyer: if two people paid for the last one, the second is refunded straight away
+    const took = o.listing_id ? db.prepare('UPDATE listings SET qty=qty-1 WHERE id=? AND qty>0').run(o.listing_id).changes : 0;
+    if (!took) {
+      try { await stripe.refunds.create({ payment_intent: String(s.payment_intent) }, { idempotencyKey: 'oversold-' + ref }); } catch { /* shows in your orders as needing attention */ }
+      db.prepare("UPDATE orders SET status='refunded', held=1, hold_reason='Item was no longer available: refunded' WHERE ref=?").run(ref);
+      alertMe('Order refunded: item sold out', \`Order \${ref} was refunded because the item was already gone.\`, 'oversold' + ref, true);
+      const be = open(o.buyer_email_enc);
+      if (be) sendMail(be, 'Your Heirloom order was refunded', \`Sorry: the item (\${o.title}) sold to someone else a moment before your payment finished. Your payment has been refunded in full.\`);
+      return;
+    }
     log(o.seller_id, 'order_paid', ref);
+    const link = \`\${BASE_URL}/?order=\${ref}&t=\${open(o.buyer_token_enc)}#order\`, total = ((o.item_cents + o.ship_cents + (Number(s.total_details?.amount_tax) || 0)) / 100).toFixed(2);
+    const be = open(o.buyer_email_enc) || s.customer_details?.email, se = open(db.prepare('SELECT email_enc FROM applicants WHERE id=?').get(o.seller_id).email_enc);
+    if (be) sendMail(be, \`Your Heirloom order \${ref}\`, \`Thank you for your order.\\n\\n\${o.title}\\nTotal paid: $\${total}\\n\\nTrack it any time:\\n\${link}\\n\\nIf anything isn't right, report it on that page and we'll step in.\`);
+    if (se) sendMail(se, 'You made a sale on Heirloom', \`\${o.title} sold for $\${(o.item_cents / 100).toFixed(2)}.\\n\\nA prepaid USPS label with a QR code will appear in Your orders in a moment:\\n\${BASE_URL}/#orders\\n\\nYou're paid after the buyer receives it, plus a short hold of \${PAYOUT_HOLD_DAYS} days.\`);
+    alertMe('New order', \`Order \${ref}: $\${total} total.\`, 'ord' + ref);
     await fulfil(ref);
   }
 
@@ -1478,6 +2240,7 @@ CREATE TABLE IF NOT EXISTS orders (
       db.prepare("UPDATE orders SET status='label_ready', tracking_number=?, tracking_url=?, label_cents=?, qr_enc=?, label_url_enc=? WHERE ref=?")
         .run(t.tracking_number, t.tracking_url_provider || '', Math.round(Number(rate.amount) * 100), seal(qr), seal(t.label_url || ''), ref);
       log(o.seller_id, 'label_ready', ref);
+      if (seller) sendMail(open(seller.email_enc), 'Your shipping label is ready', \`Order \${ref}: your prepaid USPS label is ready. Open Your orders and show the QR code at any post office:\\n\${BASE_URL}/#orders\`);
     } catch (e) {
       const n = db.prepare('SELECT label_attempts n FROM orders WHERE ref=?').get(ref).n;   // retried every 10 minutes, then flagged for you
       if (n >= 5) db.prepare("UPDATE orders SET status='label_failed', hold_reason=? WHERE ref=?").run(String(e.message).slice(0, 100), ref);
@@ -1491,6 +2254,8 @@ CREATE TABLE IF NOT EXISTS orders (
       const now = Date.now();
       db.prepare("UPDATE orders SET status='delivered', delivered_at=?, release_at=? WHERE ref=?").run(new Date(now).toISOString(), new Date(now + HOLD_MS).toISOString(), o.ref);
       log(o.seller_id, 'delivered', o.ref);
+      const be = open(o.buyer_email_enc);
+      if (be) sendMail(be, \`Your Heirloom order \${o.ref} was delivered\`, \`Your order (\${o.title}) shows as delivered. If something is wrong, report it within \${PAYOUT_HOLD_DAYS} days from your order page.\`);
     } else if (status === 'TRANSIT' && o.status === 'label_ready') {
       db.prepare("UPDATE orders SET status='shipped' WHERE ref=?").run(o.ref);
     } else if (['RETURNED', 'FAILURE'].includes(status) && !['paid_out', 'refunded'].includes(o.status)) {
@@ -1536,6 +2301,7 @@ CREATE TABLE IF NOT EXISTS orders (
       for (const o of db.prepare("SELECT ref FROM orders WHERE status='paid' AND label_attempts<5").all()) await fulfil(o.ref);
       for (const o of db.prepare("SELECT * FROM orders WHERE status IN ('label_ready','shipped') AND tracking_number IS NOT NULL LIMIT 25").all()) await syncTracking(o);
       await releaseDue();
+      db.prepare('DELETE FROM quotes WHERE expires<?').run(new Date().toISOString());
     } finally { busy = false; }
   }
   setInterval(tick, 10 * 60 * 1000).unref();
@@ -1590,7 +2356,7 @@ CREATE TABLE IF NOT EXISTS orders (
   app.get('/api/admin/orders', limit(120), admin, (req, res) => {
     res.json(db.prepare("SELECT o.*, a.stripe_account_id AS acct FROM orders o JOIN applicants a ON a.id=o.seller_id WHERE o.status!='awaiting_payment' ORDER BY o.id DESC LIMIT 200").all().map(o => ({
       ref: o.ref, title: o.title, status: o.status, held: !!o.held, hold_reason: o.hold_reason, item_cents: o.item_cents, ship_cents: o.ship_cents,
-      label_cents: o.label_cents, commission_cents: o.commission_cents, processing_cents: o.processing_cents, seller_cents: o.seller_cents,
+      tax_cents: o.tax_cents, label_cents: o.label_cents, commission_cents: o.commission_cents, processing_cents: o.processing_cents, seller_cents: o.seller_cents,
       tracking_number: o.tracking_number, tracking_url: o.tracking_url, paid_at: o.paid_at, delivered_at: o.delivered_at, release_at: o.release_at,
       paid_out_at: o.paid_out_at, buyer_email: open(o.buyer_email_enc), platform: o.platform, attention: attention(o, !!o.acct) })));
   });
@@ -1614,6 +2380,284 @@ CREATE TABLE IF NOT EXISTS orders (
   return { onCheckout, tick };
 };
 `,
+"shop.js": `// Heirloom shop: listings with photos, browsing, seller pages, reporting and blocking, moderation,
+// "download my data", and nightly database backups. Mounted from server.js after orders.js.
+const fs = require('fs'), path = require('path');
+
+const CATEGORIES = ['Tops', 'Bottoms', 'Dresses', 'Outerwear', 'Shoes', 'Accessories', 'Bags', 'Kids', 'Other'];
+const CONDITIONS = ['New with tags', 'New', 'Like new', 'Good', 'Fair'];
+const REASONS = ['Counterfeit or fake', 'Prohibited item', 'Scam or fraud', 'Offensive or harmful', 'Harassment', 'Wrong or misleading', 'Other'];
+// Words that are never allowed in a listing (restricted goods and counterfeits). Add to this list as needed.
+const BANNED = /\\b(guns?|firearms?|ammo|ammunition|rifles?|pistols?|cocaine|heroin|meth|fentanyl|counterfeit|replica|knock-?offs?)\\b/i;
+
+module.exports = function mountShop(c) {
+  const { app, db, express, sha, seal, open, limit, owner, sessionOf, admin, log, alertMe, DB_PATH } = c;
+
+  for (const col of ['suspended INTEGER NOT NULL DEFAULT 0', 'terms_at TEXT']) {
+    try { db.exec('ALTER TABLE applicants ADD COLUMN ' + col); } catch { /* already there */ }
+  }
+  for (const col of ['description TEXT', 'category TEXT', 'size TEXT', 'condition TEXT', 'qty INTEGER NOT NULL DEFAULT 1',
+    'removed INTEGER NOT NULL DEFAULT 0', 'removed_reason TEXT', 'photo_count INTEGER NOT NULL DEFAULT 0', 'updated_at TEXT']) {
+    try { db.exec('ALTER TABLE listings ADD COLUMN ' + col); } catch { /* already there */ }
+  }
+  db.exec(\`
+CREATE TABLE IF NOT EXISTS listing_photos (listing_id INTEGER NOT NULL, n INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY(listing_id, n));
+CREATE TABLE IF NOT EXISTS blocks (blocker_id INTEGER NOT NULL, blocked_id INTEGER NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(blocker_id, blocked_id));
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER PRIMARY KEY, created_at TEXT DEFAULT CURRENT_TIMESTAMP, reporter_id INTEGER NOT NULL, kind TEXT NOT NULL, target_id INTEGER NOT NULL,
+  reason TEXT NOT NULL, detail_enc TEXT, status TEXT NOT NULL DEFAULT 'open', resolution TEXT, resolved_at TEXT
+);\`);
+
+  // ---- Helpers ----
+  const clean = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+  const viewer = req => sessionOf(req.get('x-id'), req.get('x-token'));
+  const blockedBetween = (a, b) => !!(a && b && db.prepare('SELECT 1 FROM blocks WHERE (blocker_id=? AND blocked_id=?) OR (blocker_id=? AND blocked_id=?)').get(a, b, b, a));
+  const LIVE = "l.active=1 AND l.removed=0 AND l.qty>0 AND a.review_status='approved' AND a.suspended=0 AND a.ship_from_enc IS NOT NULL";
+  const seller = a => ({ username: a.username, nickname: open(a.nickname) || '', brand: open(a.brand_enc) || '' });
+  const card = r => ({ id: r.id, title: r.title, priceCents: r.price_cents, category: r.category, size: r.size, condition: r.condition,
+    photos: r.photo_count, seller: { username: r.username, brand: open(r.brand_enc) || '', nickname: open(r.nickname) || '' } });
+  const likeEsc = s => s.replace(/[\\\\%_]/g, m => '\\\\' + m);
+  const bigJson = express.json({ limit: '3mb' });
+
+  function readPhotos(arr) {   // JPEG only, re-encoded in the browser; checked here so nothing else can be stored
+    if (!Array.isArray(arr) || arr.length < 1 || arr.length > 4) throw new Error('Add 1 to 4 photos.');
+    return arr.map(s => {
+      const m = /^data:image\\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(s));
+      const buf = m && Buffer.from(m[1], 'base64');
+      if (!buf || buf.length < 200 || buf.length > 620 * 1024 || buf[0] !== 0xFF || buf[1] !== 0xD8 || buf[2] !== 0xFF) throw new Error('One photo could not be used. Try a different one.');
+      return buf;
+    });
+  }
+  function parseListing(b, partial) {   // returns { error } or { v }
+    const v = {}, bad = m => ({ error: m });
+    if (!partial || b.title !== undefined) { v.title = clean(b.title, 120); if (!v.title) return bad('Add a title.'); }
+    if (!partial || b.description !== undefined) v.description = clean(b.description, 2000);
+    if (!partial || b.category !== undefined) { v.category = CATEGORIES.includes(b.category) ? b.category : 'Other'; }
+    if (!partial || b.condition !== undefined) { if (!CONDITIONS.includes(b.condition)) return bad('Choose a condition.'); v.condition = b.condition; }
+    if (!partial || b.size !== undefined) v.size = clean(b.size, 20);
+    if (!partial || b.priceCents !== undefined) { v.price_cents = Math.round(Number(b.priceCents)); if (!(v.price_cents >= 100 && v.price_cents <= 500000)) return bad('Price must be from $1 to $5,000.'); }
+    if (!partial || b.qty !== undefined) { v.qty = Math.round(Number(b.qty)); if (!(v.qty >= 0 && v.qty <= 99)) return bad('Quantity must be from 0 to 99.'); }
+    if (!partial || b.weightOz !== undefined) { v.weight_oz = Math.round(Number(b.weightOz)); if (!(v.weight_oz >= 1 && v.weight_oz <= 80)) return bad('Weight must be from 1 to 80 oz.'); }
+    for (const [k, col, d] of [['lengthIn', 'length_in', 12], ['widthIn', 'width_in', 10], ['heightIn', 'height_in', 3]]) {
+      if (!partial || b[k] !== undefined) v[col] = Math.min(60, Math.max(1, Math.round(Number(b[k])) || d));
+    }
+    if (BANNED.test(\`\${v.title || ''} \${v.description || ''} \${v.size || ''}\`)) return bad('That wording isn’t allowed. Heirloom doesn’t allow counterfeit goods or restricted items.');
+    return { v };
+  }
+  const myCard = l => ({ id: l.id, title: l.title, description: l.description || '', priceCents: l.price_cents, qty: l.qty, active: !!l.active, removed: !!l.removed,
+    category: l.category, condition: l.condition, size: l.size, photos: l.photo_count, weightOz: l.weight_oz });
+
+  // ---- Shop settings the pages need ----
+  app.get('/api/shop/meta', (req, res) => res.json({ categories: CATEGORIES, conditions: CONDITIONS, reasons: REASONS }));
+
+  // ---- Sellers: post, edit, hide and delete items ----
+  const sellerOk = (req, res, next) => {
+    if (req.a.account_type !== 'business' || req.a.review_status !== 'approved' || req.a.suspended)
+      return res.status(403).json({ error: 'Only approved business accounts can list items.' });
+    next();
+  };
+  app.get('/api/applicants/:id/listings', owner, (req, res) =>
+    res.json(db.prepare('SELECT * FROM listings WHERE seller_id=? ORDER BY id DESC LIMIT 300').all(req.a.id).map(myCard)));
+
+  app.post('/api/applicants/:id/listings', limit(30), owner, sellerOk, bigJson, (req, res) => {
+    if (db.prepare('SELECT COUNT(*) n FROM listings WHERE seller_id=?').get(req.a.id).n >= 300) return res.status(400).json({ error: 'You’ve reached the limit of 300 items.' });
+    const p = parseListing(req.body || {}, false);
+    if (p.error) return res.status(400).json({ error: p.error });
+    let photos; try { photos = readPhotos(req.body.photos); } catch (e) { return res.status(400).json({ error: e.message }); }
+    const v = p.v;
+    const tx = db.transaction(() => {
+      const r = db.prepare('INSERT INTO listings(seller_id,title,price_cents,weight_oz,length_in,width_in,height_in,description,category,size,condition,qty,photo_count,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        .run(req.a.id, v.title, v.price_cents, v.weight_oz, v.length_in, v.width_in, v.height_in, v.description, v.category, v.size, v.condition, v.qty, photos.length, new Date().toISOString());
+      const id = Number(r.lastInsertRowid);
+      photos.forEach((b, i) => db.prepare('INSERT INTO listing_photos(listing_id,n,data) VALUES(?,?,?)').run(id, i, b));
+      return id;
+    });
+    const id = tx();
+    log(req.a.id, 'listing_created', String(id));
+    res.json({ id });
+  });
+
+  app.put('/api/applicants/:id/listings/:lid', limit(60), owner, sellerOk, bigJson, (req, res) => {
+    const l = db.prepare('SELECT * FROM listings WHERE id=? AND seller_id=?').get(Number(req.params.lid), req.a.id);
+    if (!l) return res.sendStatus(404);
+    const p = parseListing(req.body || {}, true);
+    if (p.error) return res.status(400).json({ error: p.error });
+    const v = p.v;
+    if (req.body.active !== undefined) v.active = req.body.active ? 1 : 0;
+    if (l.removed && v.active) return res.status(403).json({ error: 'Heirloom removed this item. Contact support if you think that was a mistake.' });
+    let photos = null;
+    if (req.body.photos !== undefined) { try { photos = readPhotos(req.body.photos); } catch (e) { return res.status(400).json({ error: e.message }); } v.photo_count = photos.length; }
+    v.updated_at = new Date().toISOString();
+    const cols = Object.keys(v);
+    db.transaction(() => {
+      db.prepare(\`UPDATE listings SET \${cols.map(k => k + '=?').join(',')} WHERE id=?\`).run(...cols.map(k => v[k]), l.id);
+      if (photos) { db.prepare('DELETE FROM listing_photos WHERE listing_id=?').run(l.id); photos.forEach((b, i) => db.prepare('INSERT INTO listing_photos(listing_id,n,data) VALUES(?,?,?)').run(l.id, i, b)); }
+    })();
+    res.json(myCard(db.prepare('SELECT * FROM listings WHERE id=?').get(l.id)));
+  });
+
+  app.delete('/api/applicants/:id/listings/:lid', limit(60), owner, (req, res) => {
+    const l = db.prepare('SELECT id FROM listings WHERE id=? AND seller_id=?').get(Number(req.params.lid), req.a.id);
+    if (!l) return res.sendStatus(404);
+    db.prepare('DELETE FROM listing_photos WHERE listing_id=?').run(l.id);
+    db.prepare('DELETE FROM listings WHERE id=?').run(l.id);   // past orders keep their own copy of the title and price
+    res.json({ ok: true });
+  });
+
+  // ---- Everyone: browse, look, and visit a seller ----
+  app.get('/api/listings', limit(300), (req, res) => {
+    const me = viewer(req), q = clean(req.query.q, 60), cat = CATEGORIES.includes(req.query.cat) ? req.query.cat : '';
+    const page = Math.max(0, Math.min(200, Number(req.query.page) || 0)), PER = 24;
+    const where = [LIVE], args = [];
+    if (q) { where.push("(l.title LIKE ? ESCAPE '\\\\' OR l.description LIKE ? ESCAPE '\\\\')"); args.push('%' + likeEsc(q) + '%', '%' + likeEsc(q) + '%'); }
+    if (cat) { where.push('l.category=?'); args.push(cat); }
+    if (me) { where.push('l.seller_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id=?) AND l.seller_id NOT IN (SELECT blocker_id FROM blocks WHERE blocked_id=?)'); args.push(me.id, me.id); }
+    const order = { low: 'l.price_cents ASC', high: 'l.price_cents DESC' }[req.query.sort] || 'l.id DESC';
+    const rows = db.prepare(\`SELECT l.*, a.username, a.brand_enc, a.nickname FROM listings l JOIN applicants a ON a.id=l.seller_id WHERE \${where.join(' AND ')} ORDER BY \${order} LIMIT ? OFFSET ?\`)
+      .all(...args, PER + 1, page * PER);
+    res.json({ items: rows.slice(0, PER).map(card), more: rows.length > PER });
+  });
+
+  app.get('/api/listings/:id', limit(300), (req, res) => {
+    const me = viewer(req);
+    const r = db.prepare(\`SELECT l.*, a.username, a.brand_enc, a.nickname, a.id AS sid FROM listings l JOIN applicants a ON a.id=l.seller_id WHERE l.id=? AND \${LIVE}\`).get(Number(req.params.id));
+    if (!r || (me && blockedBetween(me.id, r.sid))) return res.sendStatus(404);
+    res.json({ ...card(r), description: r.description || '', qty: r.qty, createdAt: r.created_at });
+  });
+  app.get('/api/listings/:id/photo/:n', limit(600), (req, res) => {
+    const r = db.prepare(\`SELECT p.data FROM listing_photos p JOIN listings l ON l.id=p.listing_id JOIN applicants a ON a.id=l.seller_id WHERE p.listing_id=? AND p.n=? AND l.removed=0 AND a.suspended=0\`)
+      .get(Number(req.params.id), Number(req.params.n));
+    if (!r) return res.sendStatus(404);
+    res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' }).send(r.data);
+  });
+  app.get('/api/sellers/:username', limit(300), (req, res) => {
+    const me = viewer(req);
+    const a = db.prepare("SELECT * FROM applicants WHERE username=? AND account_type='business' AND review_status='approved' AND suspended=0").get(String(req.params.username || '').toLowerCase());
+    if (!a || (me && blockedBetween(me.id, a.id))) return res.sendStatus(404);
+    const rows = db.prepare(\`SELECT l.*, a.username, a.brand_enc, a.nickname FROM listings l JOIN applicants a ON a.id=l.seller_id WHERE l.seller_id=? AND \${LIVE} ORDER BY l.id DESC LIMIT 100\`).all(a.id);
+    res.json({ ...seller(a), avatar: open(a.avatar_enc) || '', joined: a.created_at, items: rows.map(card) });
+  });
+
+  // ---- Block people ----
+  app.get('/api/applicants/:id/blocks', owner, (req, res) =>
+    res.json(db.prepare('SELECT a.username, a.nickname FROM blocks b JOIN applicants a ON a.id=b.blocked_id WHERE b.blocker_id=? ORDER BY b.created_at DESC').all(req.a.id)
+      .map(r => ({ username: r.username, nickname: open(r.nickname) || '' }))));
+  app.post('/api/applicants/:id/blocks', limit(30), owner, (req, res) => {
+    const t = db.prepare('SELECT id FROM applicants WHERE username=?').get(clean(req.body?.username, 20).toLowerCase());
+    if (!t) return res.status(404).json({ error: 'We couldn’t find that account.' });
+    if (t.id === req.a.id) return res.status(400).json({ error: 'You can’t block yourself.' });
+    db.prepare('INSERT OR IGNORE INTO blocks(blocker_id,blocked_id) VALUES(?,?)').run(req.a.id, t.id);
+    res.json({ ok: true });
+  });
+  app.delete('/api/applicants/:id/blocks/:username', limit(30), owner, (req, res) => {
+    const t = db.prepare('SELECT id FROM applicants WHERE username=?').get(String(req.params.username || '').toLowerCase());
+    if (t) db.prepare('DELETE FROM blocks WHERE blocker_id=? AND blocked_id=?').run(req.a.id, t.id);
+    res.json({ ok: true });
+  });
+
+  // ---- Report an item or a person (you review these within 24 hours) ----
+  app.post('/api/applicants/:id/reports', limit(20), owner, (req, res) => {
+    const b = req.body || {}, kind = b.kind === 'listing' ? 'listing' : b.kind === 'user' ? 'user' : '';
+    if (!kind || !REASONS.includes(b.reason)) return res.status(400).json({ error: 'Choose a reason.' });
+    let target;
+    if (kind === 'listing') target = db.prepare('SELECT id, seller_id FROM listings WHERE id=?').get(Number(b.target));
+    else target = db.prepare('SELECT id FROM applicants WHERE username=?').get(clean(String(b.target || ''), 20).toLowerCase());
+    if (!target) return res.status(404).json({ error: 'We couldn’t find that.' });
+    if ((kind === 'user' && target.id === req.a.id) || (kind === 'listing' && target.seller_id === req.a.id)) return res.status(400).json({ error: 'You can’t report yourself.' });
+    const dupe = db.prepare("SELECT id FROM reports WHERE reporter_id=? AND kind=? AND target_id=? AND status='open'").get(req.a.id, kind, target.id);
+    if (!dupe) {
+      const r = db.prepare('INSERT INTO reports(reporter_id,kind,target_id,reason,detail_enc) VALUES(?,?,?,?,?)').run(req.a.id, kind, target.id, b.reason, seal(clean(b.detail, 500)));
+      log(req.a.id, 'report', kind);
+      alertMe('New report to review', \`Report #\${r.lastInsertRowid}: \${kind} (\${b.reason}). Review within 24 hours in /admin.\`, 'rep' + r.lastInsertRowid, true);
+    }
+    res.json({ ok: true });
+  });
+
+  // ---- Your side: review reports, take items down, suspend accounts ----
+  const reportRow = r => {
+    let label = '', seller_username = '';
+    if (r.kind === 'listing') { const l = db.prepare('SELECT l.title, l.removed, a.username FROM listings l JOIN applicants a ON a.id=l.seller_id WHERE l.id=?').get(r.target_id); label = l ? \`\${l.title}\${l.removed ? ' (removed)' : ''}\` : '(deleted item)'; seller_username = l ? l.username : ''; }
+    else { const a = db.prepare('SELECT username, suspended FROM applicants WHERE id=?').get(r.target_id); label = a ? \`@\${a.username}\${a.suspended ? ' (suspended)' : ''}\` : '(deleted account)'; seller_username = a ? a.username : ''; }
+    const rep = db.prepare('SELECT username FROM applicants WHERE id=?').get(r.reporter_id);
+    return { id: r.id, listing: r.kind === 'listing' ? r.target_id : 0, created_at: r.created_at, kind: r.kind, target: label, seller: seller_username, reporter: rep ? '@' + rep.username : '(deleted)', reason: r.reason,
+      detail: open(r.detail_enc) || '', status: r.status, resolution: r.resolution || '' };
+  };
+  app.get('/api/admin/reports', limit(120), admin, (req, res) =>
+    res.json(db.prepare("SELECT * FROM reports ORDER BY (status='open') DESC, id DESC LIMIT 200").all().map(reportRow)));
+  const suspend = (id, on) => {
+    db.prepare('UPDATE applicants SET suspended=? WHERE id=?').run(on ? 1 : 0, id);
+    if (on) db.prepare('DELETE FROM sessions WHERE applicant_id=?').run(id);
+    log(id, on ? 'suspended' : 'unsuspended');
+  };
+  app.post('/api/admin/reports/:id/resolve', limit(120), admin, (req, res) => {
+    const r = db.prepare('SELECT * FROM reports WHERE id=?').get(Number(req.params.id));
+    const action = String(req.body?.action || '');
+    if (!r || !['dismiss', 'remove_listing', 'suspend_user'].includes(action)) return res.sendStatus(400);
+    let userId = r.kind === 'user' ? r.target_id : (db.prepare('SELECT seller_id FROM listings WHERE id=?').get(r.target_id) || {}).seller_id;
+    if (action === 'remove_listing') {
+      if (r.kind !== 'listing') return res.status(400).json({ error: 'That report is about a person, not an item.' });
+      db.prepare("UPDATE listings SET removed=1, removed_reason=? WHERE id=?").run(r.reason, r.target_id);
+      db.prepare("UPDATE reports SET status='resolved', resolution='Item removed', resolved_at=CURRENT_TIMESTAMP WHERE kind='listing' AND target_id=? AND status='open'").run(r.target_id);
+    } else if (action === 'suspend_user') {
+      if (!userId) return res.status(400).json({ error: 'That account no longer exists.' });
+      suspend(userId, true);
+      db.prepare("UPDATE reports SET status='resolved', resolution='Account suspended', resolved_at=CURRENT_TIMESTAMP WHERE status='open' AND ((kind='user' AND target_id=?) OR (kind='listing' AND target_id IN (SELECT id FROM listings WHERE seller_id=?)))").run(userId, userId);
+    } else {
+      db.prepare("UPDATE reports SET status='resolved', resolution='No action', resolved_at=CURRENT_TIMESTAMP WHERE id=?").run(r.id);
+    }
+    res.json({ ok: true });
+  });
+  app.get('/api/admin/suspended', limit(120), admin, (req, res) =>
+    res.json(db.prepare('SELECT id, username FROM applicants WHERE suspended=1').all()));
+  app.post('/api/admin/users/:id/unsuspend', limit(60), admin, (req, res) => { suspend(Number(req.params.id), false); res.json({ ok: true }); });
+
+  // ---- Download my data (privacy right) ----
+  app.get('/api/applicants/:id/export', limit(5), owner, (req, res) => {
+    const a = req.a, id = a.id;
+    res.json({
+      exportedAt: new Date().toISOString(),
+      account: { type: a.account_type, username: a.username, nickname: open(a.nickname) || '', name: open(a.name_enc), email: open(a.email_enc), business: open(a.brand_enc) || '',
+        businessType: open(a.btype_enc) || '', link: open(a.link_enc) || '', products: open(a.products_enc) || '', createdAt: a.created_at, termsAcceptedAt: a.terms_at,
+        idVerification: a.verification_status, review: a.review_status },
+      listings: db.prepare('SELECT id,title,description,price_cents,qty,category,size,condition,created_at FROM listings WHERE seller_id=?').all(id),
+      sales: db.prepare("SELECT ref,title,item_cents,status,paid_at FROM orders WHERE seller_id=? AND status!='awaiting_payment'").all(id),
+      purchases: db.prepare("SELECT ref,title,item_cents,ship_cents,status,paid_at FROM orders WHERE buyer_id=? AND status!='awaiting_payment'").all(id),
+      blocked: db.prepare('SELECT a.username FROM blocks b JOIN applicants a ON a.id=b.blocked_id WHERE b.blocker_id=?').all(id).map(r => r.username),
+      reportsFiled: db.prepare('SELECT kind,reason,created_at,status FROM reports WHERE reporter_id=?').all(id),
+      note: 'ID photos and numbers are held by our verification partner, not by Heirloom. Passwords are stored only as one-way hashes.'
+    });
+  });
+
+  // ---- Clean up when an account is deleted (called from server.js) ----
+  function forgetAccount(id) {
+    db.prepare('DELETE FROM listing_photos WHERE listing_id IN (SELECT id FROM listings WHERE seller_id=?)').run(id);
+    db.prepare('DELETE FROM listings WHERE seller_id=?').run(id);
+    db.prepare('DELETE FROM blocks WHERE blocker_id=? OR blocked_id=?').run(id, id);
+    db.prepare('DELETE FROM reports WHERE reporter_id=?').run(id);
+  }
+
+  // ---- Real web addresses for the store listing, plus a health check for your host ----
+  app.get(['/privacy', '/terms', '/support'], (req, res) => res.redirect(302, '/#' + req.path.slice(1)));
+  app.get('/healthz', (req, res) => res.type('text').send('ok'));
+
+  // ---- A copy of the database every day, newest 7 kept, beside the database itself ----
+  const dir = path.join(path.dirname(path.resolve(DB_PATH)), 'backups');
+  async function backup() {
+    try {
+      fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+      const f = path.join(dir, 'heirloom-' + new Date().toISOString().slice(0, 10) + '.db');
+      await db.backup(f);
+      try { fs.chmodSync(f, 0o600); } catch { /* not supported here */ }
+      const all = fs.readdirSync(dir).filter(n => /^heirloom-\\d{4}-\\d{2}-\\d{2}\\.db$/.test(n)).sort();
+      for (const old of all.slice(0, Math.max(0, all.length - 7))) fs.unlinkSync(path.join(dir, old));
+    } catch (e) { alertMe('Backup failed', 'The nightly database backup did not finish: ' + String(e.message).slice(0, 120), 'backup', true); }
+  }
+  setTimeout(backup, 60 * 1000).unref();
+  setInterval(backup, 24 * 3600 * 1000).unref();
+
+  return { forgetAccount, backup, blockedBetween };
+};
+`,
 "server.js": `// Heirloom accounts server (hardened). Run with \`npm start\` (Node 20.6+).
 // Put index.html in a folder named "public". Every secret comes from .env (see env.example).
 const express = require('express');
@@ -1630,7 +2674,7 @@ const { STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ANTHROPIC_API_KEY, APPLE_APP_I
 const PROD = NODE_ENV === 'production';
 const stripeOpts = STRIPE_API_BASE ? (u => ({ host: u.hostname, port: u.port, protocol: u.protocol.replace(':', '') }))(new URL(STRIPE_API_BASE)) : undefined; // only used for testing
 const stripe = STRIPE_SECRET_KEY ? new Stripe(STRIPE_SECRET_KEY, stripeOpts) : null;
-let orders = null;   // set up near the bottom
+let orders = null, shop = null;   // set up near the bottom
 
 // ---- Fail closed: no keys, no server ----
 const toKey = v => { const b = Buffer.from(v || '', 'base64'); return b.length === 32 ? b : null; };
@@ -1727,12 +2771,41 @@ const sessionOf = (id, token) => db.prepare('SELECT a.* FROM sessions s JOIN app
 const same = (a, b) => crypto.timingSafeEqual(
   crypto.createHash('sha256').update(a).digest(), crypto.createHash('sha256').update(b).digest());
 
+// ---- Phone alerts for suspicious activity (all optional; set any one channel in .env) ----
+// NTFY_URL=https://ntfy.sh/your-long-random-topic  (free ntfy app)  |  PUSHOVER_USER + PUSHOVER_TOKEN  |  TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID  |  ALERT_EMAIL
+// Alerts never contain emails, names or passwords: only account numbers, IP addresses and what happened.
+const { NTFY_URL, NTFY_TOKEN, PUSHOVER_USER, PUSHOVER_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ALERT_EMAIL } = process.env;
+const alertSeen = new Map(), fails = new Map();
+async function alertMe(title, body, key, urgent) {
+  const k = key || title, now = Date.now();
+  if (now - (alertSeen.get(k) || 0) < 300000) return;          // the same alert at most every 5 minutes
+  alertSeen.set(k, now);
+  try { log(null, 'alert', String(title).slice(0, 100)); } catch { /* logging must never break an alert */ }
+  const head = String(title).replace(/[^\\x20-\\x7E]/g, '').slice(0, 100), text = String(body || '').slice(0, 500), sig = () => AbortSignal.timeout(8000);
+  const jobs = [];
+  if (NTFY_URL) jobs.push(fetch(NTFY_URL, { method: 'POST', signal: sig(), body: text,
+    headers: { Title: head, Priority: urgent ? 'high' : 'default', Tags: urgent ? 'warning' : 'bell', ...(NTFY_TOKEN ? { Authorization: 'Bearer ' + NTFY_TOKEN } : {}) } }));
+  if (PUSHOVER_USER && PUSHOVER_TOKEN) jobs.push(fetch('https://api.pushover.net/1/messages.json', { method: 'POST', signal: sig(),
+    headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: PUSHOVER_TOKEN, user: PUSHOVER_USER, title: head, message: text, priority: urgent ? 1 : 0 }) }));
+  if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) jobs.push(fetch(\`https://api.telegram.org/bot\${TELEGRAM_BOT_TOKEN}/sendMessage\`, { method: 'POST', signal: sig(),
+    headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: head + '\\n' + text }) }));
+  if (ALERT_EMAIL) jobs.push(sendMail(ALERT_EMAIL, 'Heirloom: ' + head, text));
+  await Promise.allSettled(jobs);
+}
+function noteFail(kind, key, ip, id) {   // counts failed logins per account and per address
+  const now = Date.now(), k = kind + key, h = (fails.get(k) || []).filter(t => now - t < 900000);
+  h.push(now); fails.set(k, h);
+  if (kind === 'acct' && h.length >= 5) alertMe('Repeated failed logins', \`Account #\${id}: \${h.length} failed attempts in 15 minutes. Latest from \${ip}.\`, k, true);
+  if (kind === 'ip' && h.length >= 8) alertMe('Possible password guessing', \`\${ip} failed \${h.length} logins in 15 minutes.\`, k, true);
+}
+setInterval(() => { const now = Date.now(); for (const [k, v] of fails) if (v.every(t => now - t > 900000)) fails.delete(k); }, 900000).unref();
+
 // ---- Rate limiting ----
 const hits = new Map();
 const limit = n => (req, res, next) => {
   const k = req.ip + req.path, now = Date.now();
   const h = (hits.get(k) || []).filter(t => now - t < 600000);
-  if (h.length >= n) return res.sendStatus(429);
+  if (h.length >= n) { alertMe('Rate limit tripped', \`\${req.ip} was blocked on \${req.path} after too many requests.\`, 'rl' + k); return res.sendStatus(429); }
   h.push(now); hits.set(k, h); next();
 };
 setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (v.every(t => now - t > 600000)) hits.delete(k); }, 600000).unref();
@@ -1761,7 +2834,7 @@ app.post('/api/webhooks/stripe', express.raw({ type: 'application/json' }), (req
   if (!stripe || !STRIPE_WEBHOOK_SECRET) return res.sendStatus(503);
   let ev;
   try { ev = stripe.webhooks.constructEvent(req.body, req.headers['stripe-signature'], STRIPE_WEBHOOK_SECRET); }
-  catch { return res.sendStatus(400); }
+  catch { alertMe('Fake Stripe webhook', \`\${req.ip} sent a Stripe webhook with a bad signature.\`, 'wh' + req.ip, true); return res.sendStatus(400); }
   const map = {
     'identity.verification_session.verified': 'verified',
     'identity.verification_session.requires_input': 'failed',
@@ -1773,13 +2846,14 @@ app.post('/api/webhooks/stripe', express.raw({ type: 'application/json' }), (req
   if (status && id) {
     db.prepare('UPDATE applicants SET verification_status=? WHERE id=?').run(status, id);
     log(id, 'verification', status);
+    if (status === 'verified') alertMe('Business ready to review', \`Account #\${id} passed the ID check. Open /admin, Applicants, to approve it.\`, 'ver' + id, true);
   }
   if (ev.type === 'checkout.session.completed' && orders) orders.onCheckout(ev.data.object).catch(() => {});   // a paid order: buy the shipping label
   res.sendStatus(200);
 });
 
 const smallJson = express.json({ limit: '20kb' });
-app.use((req, res, next) => (req.path.endsWith('/profile') ? next() : smallJson(req, res, next))); // profile uploads use their own, larger limit
+app.use((req, res, next) => (req.path.endsWith('/profile') || /^\\/api\\/applicants\\/\\d+\\/listings/.test(req.path) ? next() : smallJson(req, res, next))); // profile and listing uploads use their own, larger limits
 
 // ---- The page, with a strict Content-Security-Policy built from the page itself ----
 const pages = new Map();
@@ -1817,6 +2891,12 @@ app.get(['/admin', '/admin.html'], (req, res) => {
   const p = pageOf('admin.html');
   res.set({ 'Content-Security-Policy': p.csp, 'X-Robots-Tag': 'noindex, nofollow' }).type('html').send(p.html);
 });
+// Your details for the Terms, Privacy and Support pages come from the environment, so you never edit the page itself
+app.get('/config.js', (req, res) => {
+  const { LEGAL_OWNER, LEGAL_EMAIL, LEGAL_ADDRESS, LEGAL_UPDATED } = process.env;
+  const legal = {}; if (LEGAL_OWNER) legal.owner = LEGAL_OWNER; if (LEGAL_EMAIL) legal.email = LEGAL_EMAIL; if (LEGAL_ADDRESS) legal.address = LEGAL_ADDRESS; if (LEGAL_UPDATED) legal.updated = LEGAL_UPDATED;
+  res.set({ 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }).send('window.HEIRLOOM={apiBase:"",legal:' + JSON.stringify(legal).replace(/</g, '\\\\u003c') + '};');
+});
 app.use(express.static(path.join(__dirname, 'public'), { index: false, dotfiles: 'deny' }));
 
 // ---- Accounts ----
@@ -1834,14 +2914,16 @@ app.post('/api/applicants', limit(10), (req, res) => {
   if (business && !d.brand) return res.status(400).json({ error: 'Please add your business name.' });
   if (d.pw.length < 10 || d.pw.length > 200) return res.status(400).json({ error: 'Use a password of at least 10 characters.' });
   if (business && b.consent !== true) return res.status(400).json({ error: 'Please agree to identity verification to continue.' });
+  if (b.terms !== true) return res.status(400).json({ error: 'Please confirm you are 18 or older and agree to the Terms and Privacy Policy.' });
   const s = newSession();
   try {
     const r = db.prepare('INSERT INTO applicants(account_type,email_hash,email_enc,name_enc,brand_enc,btype_enc,link_enc,products_enc,password_hash,token_hash,session_expires,verification_status,review_status,username) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       .run(type, blind(d.email), seal(d.email), seal(d.name), seal(d.brand), seal(d.btype), seal(d.link), seal(d.products),
         hashPw(d.pw), s.hash, s.expires, business ? 'not_started' : 'not_required', business ? 'pending' : 'approved', username);
     addSession(Number(r.lastInsertRowid), s, platformOf(req));
-    db.prepare('UPDATE applicants SET signup_platform=? WHERE id=?').run(platformOf(req), r.lastInsertRowid);
+    db.prepare('UPDATE applicants SET signup_platform=?, terms_at=? WHERE id=?').run(platformOf(req), new Date().toISOString(), r.lastInsertRowid);
     log(r.lastInsertRowid, 'created', type);
+    if (business) alertMe('New business applied', \`Account #\${r.lastInsertRowid} applied as a business. You will get another alert when its ID check finishes.\`, 'biz' + r.lastInsertRowid);
     res.json({ id: Number(r.lastInsertRowid), token: s.token });
   } catch (e) {
     if (String(e.code).startsWith('SQLITE_CONSTRAINT'))
@@ -1852,17 +2934,70 @@ app.post('/api/applicants', limit(10), (req, res) => {
 
 // Log in: checks the password and starts a fresh session (older sessions stop working)
 app.post('/api/login', limit(10), (req, res) => {
-  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase().slice(0, 200) : '';   // an email or a username
   const pw = typeof req.body?.password === 'string' ? req.body.password.slice(0, 200) : '';
-  const a = db.prepare('SELECT * FROM applicants WHERE email_hash=?').get(blind(email));
+  const a = email.includes('@') ? db.prepare('SELECT * FROM applicants WHERE email_hash=?').get(blind(email))
+    : db.prepare('SELECT * FROM applicants WHERE username=?').get(email);
   const [salt, hash] = (a ? a.password_hash : hashPw('placeholder-password')).split(':');
   const attempt = crypto.scryptSync(pw, Buffer.from(salt, 'hex'), 64, SC);
-  if (!a || !crypto.timingSafeEqual(attempt, Buffer.from(hash, 'hex')))
-    return res.status(401).json({ error: 'That email and password don’t match.' });
+  if (!a || !crypto.timingSafeEqual(attempt, Buffer.from(hash, 'hex'))) {
+    noteFail('ip', req.ip, req.ip);
+    if (a) { noteFail('acct', a.id, req.ip, a.id); log(a.id, 'login_failed'); }
+    return res.status(401).json({ error: 'That email or username and password don’t match.' });
+  }
+  if (a.suspended) return res.status(403).json({ error: 'This account has been suspended. Contact support if you think that is a mistake.' });
   const s = newSession();
   addSession(a.id, s, platformOf(req));   // a new device, without signing out the others
   log(a.id, 'login');
   res.json({ id: a.id, token: s.token, type: a.account_type });
+});
+
+// ---- Forgot password, reset by emailed link, and change password while signed in ----
+db.exec(\`CREATE TABLE IF NOT EXISTS password_resets (
+  id INTEGER PRIMARY KEY, applicant_id INTEGER NOT NULL, token_hash TEXT UNIQUE NOT NULL, expires TEXT NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0, created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);\`);
+const pwOk = pw => typeof pw === 'string' && pw.length >= 10 && pw.length <= 200;
+function checkPw(a, pw) {
+  const [salt, hash] = a.password_hash.split(':');
+  return crypto.timingSafeEqual(crypto.scryptSync(String(pw).slice(0, 200), Buffer.from(salt, 'hex'), 64, SC), Buffer.from(hash, 'hex'));
+}
+app.post('/api/password/forgot', limit(5), async (req, res) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase().slice(0, 200) : '';
+  res.json({ ok: true });                                           // same answer whether or not the email has an account
+  const a = email.includes('@') ? db.prepare('SELECT * FROM applicants WHERE email_hash=?').get(blind(email)) : null;
+  if (!a) return;
+  const token = crypto.randomBytes(32).toString('hex');
+  db.prepare('DELETE FROM password_resets WHERE applicant_id=?').run(a.id);
+  db.prepare('INSERT INTO password_resets(applicant_id,token_hash,expires) VALUES(?,?,?)').run(a.id, sha(token), new Date(Date.now() + 30 * 60000).toISOString());
+  log(a.id, 'reset_requested');
+  const sent = await sendMail(email, 'Reset your Heirloom password',
+    \`Someone asked to reset the password for your Heirloom account.\\n\\nChoose a new one here (the link works for 30 minutes):\\n\${BASE_URL}/#reset=\${token}\\n\\nIf this wasn't you, ignore this email. Your password stays the same.\`);
+  alertMe('Password reset requested', \`Account #\${a.id} asked for a reset. \${sent ? 'Email sent.' : 'Email NOT sent: set RESEND_API_KEY and MAIL_FROM.'}\`, 'pr' + a.id);
+});
+app.post('/api/password/reset', limit(10), (req, res) => {
+  const token = typeof req.body?.token === 'string' ? req.body.token.slice(0, 200) : '';
+  if (!pwOk(req.body?.password)) return res.status(400).json({ error: 'Use a password of at least 10 characters.' });
+  const r = db.prepare('SELECT * FROM password_resets WHERE token_hash=? AND used=0 AND expires>?').get(sha(token), new Date().toISOString());
+  if (!r) return res.status(400).json({ error: 'That link has expired. Ask for a new one.' });
+  db.prepare('UPDATE applicants SET password_hash=? WHERE id=?').run(hashPw(req.body.password), r.applicant_id);
+  db.prepare('UPDATE password_resets SET used=1 WHERE id=?').run(r.id);
+  db.prepare('DELETE FROM sessions WHERE applicant_id=?').run(r.applicant_id);   // signed out everywhere
+  log(r.applicant_id, 'password_reset');
+  alertMe('Password was reset', \`Account #\${r.applicant_id} reset its password and was signed out on every device.\`, 'pw' + r.applicant_id, true);
+  res.json({ ok: true });
+});
+app.post('/api/applicants/:id/password', limit(10), (req, res, next) => owner(req, res, next), (req, res) => {
+  if (!pwOk(req.body?.password)) return res.status(400).json({ error: 'Use a new password of at least 10 characters.' });
+  if (typeof req.body?.current !== 'string' || !checkPw(req.a, req.body.current)) {
+    noteFail('acct', req.a.id, req.ip, req.a.id);
+    return res.status(401).json({ error: 'Your current password isn’t right.' });
+  }
+  db.prepare('UPDATE applicants SET password_hash=? WHERE id=?').run(hashPw(req.body.password), req.a.id);
+  db.prepare('DELETE FROM sessions WHERE applicant_id=? AND token_hash<>?').run(req.a.id, sha(String(req.get('x-token') || '')));
+  log(req.a.id, 'password_changed');
+  alertMe('Password changed', \`Account #\${req.a.id} changed its password.\`, 'pc' + req.a.id);
+  res.json({ ok: true });
 });
 
 function owner(req, res, next) {
@@ -1924,18 +3059,20 @@ app.delete('/api/applicants/:id', limit(5), owner, async (req, res) => {
     try { await stripe.identity.verificationSessions.redact(sid); }
     catch { try { await stripe.identity.verificationSessions.cancel(sid); } catch { /* nothing left to cancel */ } }
   }
+  if (shop) shop.forgetAccount(req.a.id);
   db.prepare('DELETE FROM sessions WHERE applicant_id=?').run(req.a.id);
   db.prepare('DELETE FROM ticket_messages WHERE ticket_id IN (SELECT id FROM tickets WHERE applicant_id=?)').run(req.a.id);
   db.prepare('DELETE FROM tickets WHERE applicant_id=?').run(req.a.id);
   db.prepare('DELETE FROM events WHERE applicant_id=?').run(req.a.id);
   db.prepare('DELETE FROM applicants WHERE id=?').run(req.a.id);
+  alertMe('Account deleted', \`Account #\${req.a.id} deleted itself.\`, 'del' + req.a.id);
   res.json({ ok: true });
 });
 
 // Start ID verification (driver's license or state ID, plus a selfie), hosted on Stripe's secure site
 app.post('/api/applicants/:id/verify', limit(10), owner, async (req, res) => {
   if (req.a.account_type !== 'business') return res.status(400).json({ error: 'Identity verification is only for business accounts.' });
-  if (!stripe) return res.status(503).json({ error: 'Verification isn’t set up yet.' });
+  if (!stripe) { alertMe('ID verification is off', 'Someone tried to verify their ID but STRIPE_SECRET_KEY is not set on the server.', 'novfy'); return res.status(503).json({ error: 'ID verification isn’t switched on yet. Your account is saved, so you can come back to this step.' }); }
   try {
     const s = await stripe.identity.verificationSessions.create({
       type: 'document',
@@ -1983,6 +3120,7 @@ function makeTicket(input, a, msgs, ip) {
     .run(ref, a ? a.id : null, seal(email), seal(String(input?.summary || 'Needs a person').slice(0, 400)), sha(token));
   msgs.forEach(m => addMsg(r.lastInsertRowid, m.role === 'user' ? 'user_chat' : 'bot_chat', m.content));
   log(a ? a.id : null, 'ticket');
+  alertMe('New support request', \`Request \${ref} is waiting in your queue.\`, 'tk' + ref);
   return { ref, token };
 }
 async function sendMail(to, subject, text) {   // optional: only if RESEND_API_KEY and MAIL_FROM are set
@@ -2061,7 +3199,8 @@ app.post('/api/support/tickets/:ref/message', limit(30), (req, res) => {
 
 // ---- Admin: see applicants and approve or reject (approval requires a verified ID) ----
 const admin = (req, res, next) =>
-  ADMIN_TOKEN && same(req.get('authorization') || '', 'Bearer ' + ADMIN_TOKEN) ? next() : res.sendStatus(401);
+  ADMIN_TOKEN && same(req.get('authorization') || '', 'Bearer ' + ADMIN_TOKEN) ? next()
+    : (alertMe('Wrong admin token', \`\${req.ip} tried \${req.path} without the right admin token.\`, 'adm' + req.ip, true), res.sendStatus(401));
 app.get('/api/admin/applicants', limit(60), admin, (req, res) =>
   res.json(db.prepare('SELECT * FROM applicants ORDER BY id DESC').all().map(a => ({
     id: a.id, created_at: a.created_at, account_type: a.account_type, username: a.username, nickname: open(a.nickname), email: open(a.email_enc), full_name: open(a.name_enc),
@@ -2071,10 +3210,10 @@ app.post('/api/admin/applicants/:id/review', limit(60), admin, (req, res) => {
   const d = req.body?.decision;
   const a = db.prepare('SELECT * FROM applicants WHERE id=?').get(Number(req.params.id));
   if (!a || !['approved', 'rejected'].includes(d)) return res.sendStatus(400);
-  if (d === 'approved' && a.account_type === 'business' && a.verification_status !== 'verified')
+  if (d === 'approved' && a.account_type === 'business' && a.verification_status !== 'verified' && req.body?.force !== true)
     return res.status(409).json({ error: 'ID not verified yet.' });
   db.prepare('UPDATE applicants SET review_status=?, reviewed_at=CURRENT_TIMESTAMP WHERE id=?').run(d, a.id);
-  log(a.id, 'review', d);
+  log(a.id, 'review', d + (req.body?.force === true ? ' (without ID check)' : ''));
   res.json({ ok: true });
 });
 
@@ -2104,8 +3243,11 @@ app.post('/api/admin/tickets/:ref/close', limit(120), admin, (req, res) => {
 });
 
 // ---- Orders, shipping labels with USPS QR codes, and payouts held until delivery ----
-orders = require('./orders')({ app, db, stripe, seal, open, sha, same, limit, owner, sessionOf, admin, log, express, crypto, makeTicket,
-  env: { BASE_URL, SHIPPO_API_KEY, SHIPPO_WEBHOOK_TOKEN, SHIPPO_URL, PAYOUT_HOLD_DAYS } });
+const { STRIPE_TAX, STRIPE_TAX_CODE, SHIP_MARKUP_PCT, SHIP_HANDLING_CENTS } = process.env;
+orders = require('./orders')({ app, db, stripe, seal, open, sha, same, limit, owner, sessionOf, admin, log, express, crypto, makeTicket, alertMe, sendMail,
+  env: { BASE_URL, SHIPPO_API_KEY, SHIPPO_WEBHOOK_TOKEN, SHIPPO_URL, PAYOUT_HOLD_DAYS, STRIPE_TAX, STRIPE_TAX_CODE, SHIP_MARKUP_PCT, SHIP_HANDLING_CENTS } });
+// ---- The shop: listings, photos, browsing, reports, blocking, backups ----
+shop = require('./shop')({ app, db, express, sha, seal, open, limit, owner, sessionOf, admin, log, alertMe, DB_PATH });
 
 // Never leak error details
 app.use((err, req, res, next) => res.status([400, 413].includes(err.status) ? err.status : 500)
@@ -2151,6 +3293,26 @@ SHIPPO_WEBHOOK_TOKEN=
 PAYOUT_HOLD_DAYS=3
 # For the iOS app: your Apple Team ID and app id, like ABCDE12345.com.yourcompany.heirloom (lets links open inside the app)
 APPLE_APP_ID=
+
+# ---- Phone alerts for suspicious activity (pick any; all optional) ----
+# Easiest: install the free "ntfy" app, subscribe to a long random topic, then:
+# NTFY_URL=https://ntfy.sh/heirloom-alerts-PUT-RANDOM-LETTERS-HERE
+# NTFY_TOKEN=            (only if you protect the topic)
+# PUSHOVER_USER=  PUSHOVER_TOKEN=
+# TELEGRAM_BOT_TOKEN=  TELEGRAM_CHAT_ID=
+# ALERT_EMAIL=you@example.com   (needs RESEND_API_KEY + MAIL_FROM)
+# ---- Forgot-password emails need these two ----
+# RESEND_API_KEY=
+# MAIL_FROM=Heirloom <no-reply@your-verified-domain.com>
+
+# ---- Sales tax (turn on after Stripe Tax is set up, see the guide) ----
+# STRIPE_TAX=on
+# STRIPE_TAX_CODE=txcd_99999999     (general goods; change to Stripe's clothing code if you prefer)
+# ---- Shipping prices: buyers pay the real USPS rate from Shippo. Optional extras: ----
+# SHIP_MARKUP_PCT=0        (add a percentage on top of the label price)
+# SHIP_HANDLING_CENTS=0    (add a flat amount, in cents, per order)
+# ---- Database location (use the Railway volume) ----
+# DB_PATH=/data/heirloom.db
 `,
 };
 for (const [name, body] of Object.entries(FILES)) {
